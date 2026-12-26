@@ -50,7 +50,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 svg text{fill:var(--mut);font-size:12px}
 #play{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center}
 #play .mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:auto;width:100%}
-#clock{font-size:clamp(88px,30vw,150px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--acc);margin:16px 0}
+#clock{font-size:clamp(64px,21vw,110px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--acc);margin:6px 0}
 .rest #clock{color:var(--rest)}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc)}
@@ -66,6 +66,12 @@ fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{font-weight:600;p
 .code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
 .note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}
 main{position:relative}
+.fig{display:block;width:100%;max-width:300px;margin:0 auto}
+.fig .n,.fig .f,.fig .to,.fig .pl,.fig .bd{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fig .f{stroke:color-mix(in srgb,var(--acc) 45%,var(--bg))}.fig .to{stroke-width:9}.fig .hd{fill:var(--acc)}.fig .pr{fill:color-mix(in srgb,var(--mut) 55%,var(--bg))}
+.fig .pl{stroke:color-mix(in srgb,var(--mut) 55%,var(--bg));stroke-width:3}.fig .bk{fill:var(--line)}.fig .ob{fill:var(--rest)}.fig .bd{stroke:var(--rest);stroke-width:2.5}
+#play .fig{max-width:min(320px,38vh)}#play>.ctl{position:sticky;bottom:0;background:var(--bg);padding:8px 0}#play h1{margin-top:6px}#play .mid>.btn{align-self:center;text-decoration:none;font-size:15px;margin:8px 0}
+.ex .fig{max-width:200px}
 </style>
 </head>
 <body>
@@ -149,10 +155,120 @@ const S={
  C:{n:["Strength C","Kuvvet C"],d:["Full body","Tüm vücut"],x:["squat","push","hinge","row","climb"]},
  I:{n:["Low-impact intervals","Hafif interval"],d:["No jumping or twisting","Zıplama ve dönme yok"]}
 };
-const WARM=[[["March on the spot","Yerinde yürüyüş"],["Swing your arms.","Kollarını salla."]],[["Arm circles","Kol çevirme"],["Slow, both directions, comfortable range.","Yavaş, iki yöne, rahat aralıkta."]],[["Hip hinges","Kalçadan eğilme"],["Hands on hips, push the hips back.","Eller belde, kalçayı geri it."]],[["Heel raises","Topuk kaldırma"],["Hold a wall. Slowly up and down.","Duvara tutun. Yavaşça yüksel ve in."]]];
-const COOL=[[["Chest stretch","Göğüs esnetme"],["Hand on a door frame, turn away. Switch halfway.","El kapı kasasında, diğer yöne dön. Yarıda değiştir."]],[["Hamstring stretch","Arka bacak esnetme"],["Heel forward, soft knee, hinge gently. Switch halfway.","Topuk önde, diz hafif bükük, öne eğil. Yarıda değiştir."]],[["Standing hip stretch","Ayakta kalça esnetme"],["Short split stance, back heel up, tuck the hips. Switch halfway.","Kısa adım, arka topuk yukarıda, kalçayı içe al. Yarıda değiştir."]]];
-const INT=[[["Brisk march","Hızlı yürüyüş"],["Comfortable knee height, arms pumping.","Dizler rahat yükseklikte, kollar hareketli."]],[["Side taps","Yana dokunuş"],["Tap one foot out to the side. No jump.","Bir ayağı yana dokundur. Zıplama yok."]],[["Straight punches","Düz yumruk"],["Feet planted, no twisting.","Ayaklar sabit, dönme yok."]],[["Heel taps","Topuk dokunuş"],["Tap one heel in front, then the other.","Topukları sırayla öne dokundur."]]];
+const WARM=[[["March on the spot","Yerinde yürüyüş"],["Swing your arms.","Kollarını salla."],"march"],[["Arm circles","Kol çevirme"],["Slow, both directions, comfortable range.","Yavaş, iki yöne, rahat aralıkta."],"circle"],[["Hip hinges","Kalçadan eğilme"],["Hands on hips, push the hips back.","Eller belde, kalçayı geri it."],"hh"],[["Heel raises","Topuk kaldırma"],["Hold a wall. Slowly up and down.","Duvara tutun. Yavaşça yüksel ve in."],"heel"]];
+const COOL=[[["Chest stretch","Göğüs esnetme"],["Hand on a door frame, turn away. Switch halfway.","El kapı kasasında, diğer yöne dön. Yarıda değiştir."],"chest"],[["Hamstring stretch","Arka bacak esnetme"],["Heel forward, soft knee, hinge gently. Switch halfway.","Topuk önde, diz hafif bükük, öne eğil. Yarıda değiştir."],"ham"],[["Standing hip stretch","Ayakta kalça esnetme"],["Short split stance, back heel up, tuck the hips. Switch halfway.","Kısa adım, arka topuk yukarıda, kalçayı içe al. Yarıda değiştir."],"hip"]];
+const INT=[[["Brisk march","Hızlı yürüyüş"],["Comfortable knee height, arms pumping.","Dizler rahat yükseklikte, kollar hareketli."],"march"],[["Side taps","Yana dokunuş"],["Tap one foot out to the side. No jump.","Bir ayağı yana dokundur. Zıplama yok."],"taps"],[["Straight punches","Düz yumruk"],["Feet planted, no twisting.","Ayaklar sabit, dönme yok."],"punch"],[["Heel taps","Topuk dokunuş"],["Tap one heel in front, then the other.","Topukları sırayla öne dokundur."],"heeltap"]];
 const phase=w=>w<=1?{n:["First week","İlk hafta"],r:2,on:40,off:20,br:60,i:6}:w<=4?{n:["Foundation","Temel"],r:3,on:40,off:20,br:60,i:8}:w<=8?{n:["Build","Gelişim"],r:4,on:40,off:20,br:40,i:10}:{n:["Push","Güçlenme"],r:4,on:45,off:15,br:40,i:12};
+
+/* ---------- move animations: joints are placed by simple two-bone geometry ----------
+   h hip, t torso lean (or s shoulder), a/b feet, p/q hands, n head tilt, e elbow sides, k knee sides, d ms to next pose */
+const R3=Math.PI/180,ln=(x,y,g,l=51.9)=>({h:[x+l*Math.sin(g*R3),y-l*Math.cos(g*R3)],t:g});
+const A0={h:[100,80.2],t:0,a:[98,132],b:[103,132],p:[103,78],q:[105,78]};
+const F0={front:1,h:[100,80.2],t:0,a:[94,132],b:[106,132],p:[87,77],q:[113,77],e:[1,-1],k:[1,-1]};
+const mv=(base,frames,props=[],o={})=>({f:frames.map(f=>({...base,...f})),props,...o});
+const sq={h:[78,103],t:32,p:[128,66],q:[130,66]},ch=["chair",58,1],hold={p:[110,58],q:[112,58]};
+const wallP=g=>({...ln(96,132,g),a:[96,132],b:[98,132],p:[148,58],q:[148,56]});
+const tabP=g=>({...ln(70,132,g),a:[70,132],b:[72,132],p:[134,97],q:[136,97]});
+const seatP=g=>({...ln(64,132,g),a:[64,132],b:[66,132],p:[138,106],q:[140,106]});
+const flP=g=>({...ln(50,126,g),a:[50,126],b:[52,126],p:[134,132],q:[137,132]});
+const lie={h:[110,126],s:[74,126],a:[142,132],b:[145,132],p:[104,131],q:[104,131],e:[-1,-1]},up={h:[108,111]};
+const hin={h:[82,84],t:62},row={h:[88,92],t:65};
+const spl={a:[122,132],b:[78,126],p:[131,60],q:[131,58]};
+const MV={
+ sit:mv(A0,[{},{...sq,h:[76,103],t:8,p:[104,80],q:[106,80]}],[ch]),
+ sqc:mv(A0,[{},sq],[ch]),sqs:mv(A0,[{d:2600},sq],[ch]),
+ sqb:mv(A0,[hold,{...sq,p:[111,82],q:[113,82]}],[ch,["bag","p",3,2]]),
+ sqd:mv(A0,[hold,{...sq,h:[80,108],p:[113,86],q:[115,86]}],[["bell","p"]]),
+ pw:mv({},[wallP(13),wallP(27)],[["wall",150]]),
+ pt:mv({},[tabP(40.5),tabP(54)],[["table",128]]),
+ pc:mv({},[seatP(49),seatP(62)],[["chair",156,-1],["wall",160]]),
+ pf:mv({},[flP(72.5),flP(84)]),ps:mv({},[{...flP(72.5),d:2600},flP(84)]),
+ pd:mv(lie,[{p:[74,94],q:[77,94],e:[1,1]},{p:[76,108],q:[79,108],e:[1,1]}],[["bell","p"]]),
+ el:mv(A0,[{h:[98,81],p:[112,62],q:[114,62]},{h:[104,82],t:1,p:[113,63],q:[115,63]}],[["wall",87,1]]),
+ rb:mv(A0,[{p:[132,52],q:[134,52]},{p:[108,62],q:[110,62]}],[["wall",178],["band","p",[178,56]]]),
+ r2:mv(A0,[{...row,p:[120,109],q:[122,109]},{...row,p:[104,92],q:[106,92]}],[["bag","p",0,8]]),
+ r1:mv(A0,[{...row,p:[118,109],q:[132,105]},{...row,p:[102,92],q:[132,105]}],[["chair",154,-1],["bag","p",0,8]]),
+ rd:mv(A0,[{...row,p:[118,109],q:[132,105]},{...row,p:[102,92],q:[132,105]}],[["chair",154,-1],["bell","p"]]),
+ ru:mv(A0,[{h:[98,68],a:[88,112],b:[92,112],p:[108,22],q:[108,22],d:2800},{h:[102,90],a:[86,126],b:[90,126],p:[108,22],q:[108,22]}],[["bar",108,22]]),
+ gb:mv(lie,[{},up]),
+ gm:mv({...lie,...up},[{},{a:[126,102]},{},{b:[128,102]}]),
+ gs:mv(lie,[{b:[160,113]},{...up,b:[157,96]}]),
+ hx:mv(A0,[{t:4,p:[134,58],q:[134,56]},{t:8,a:[72,122],p:[134,60],q:[134,58]}],[["wall",137]]),
+ db:mv({...lie,a:[136,100],b:[138,100],p:[74,94],q:[76,94],e:[1,1]},[{},{a:[160,121],q:[42,118]},{},{b:[161,121],p:[42,118]}]),
+ tp:mv({},[{...ln(60,132,54),a:[60,132],b:[62,132],p:[146,96],q:[148,96]},{...ln(60,132,53),a:[60,132],b:[62,132],p:[146,96],q:[148,96]}],[["table",122]]),
+ pl:mv({},[{...ln(50,126,82),a:[50,126],b:[52,126],p:[151,131],q:[153,131]},{...ln(50,126,81),a:[50,126],b:[52,126],p:[151,131],q:[153,131]}]),
+ st:mv({h:[76,103],t:0,a:[102,132],b:[105,132],p:[88,96],q:[90,96]},[{},{a:[98,112]},{},{b:[101,112]}],[ch]),
+ sl:mv({...F0,h:[112,80.2],a:[106,132],b:[118,132],p:[99,77],q:[146,62]},[{},{a:[79,124]}],[["wall",149]]),
+ ws:mv(A0,[{h:[92,86],a:[110,132],b:[113,132],p:[98,81],q:[100,81]},{h:[92,95],a:[110,132],b:[113,132],p:[102,88],q:[104,88],hold:1500}],[["wall",84,1]]),
+ su:mv(A0,[{h:[94,82],t:4,a:[118,115],b:[92,132],p:[122,63],q:[104,78]},{h:[118,64],a:[118,115],b:[122,115],p:[138,55],q:[124,60]}],[["step",106],["rail"]]),
+ sp:mv(spl,[{h:[100,88],t:0},{h:[100,105],t:0,p:[131,70],q:[131,68]}],[["wall",134]]),
+ rl:mv(A0,[{h:[104,81],a:[106,132],b:[108,132],p:[110,76],q:[112,76]},{h:[92,106],t:6,a:[108,132],b:[70,126],p:[100,100],q:[102,100]},{h:[104,81],a:[106,132],b:[108,132],p:[110,76],q:[112,76]},{h:[92,106],t:6,b:[108,132],a:[70,126],p:[100,100],q:[102,100]}]),
+ ar:mv(F0,[{},{p:[59,47],q:[141,47]}]),
+ pp:mv(A0,[{p:[113,50],q:[115,50]},{p:[104,18],q:[106,18]}],[["bag","p",0,-4]]),
+ dp:mv(F0,[{p:[78,38],q:[122,38],e:[-1,1]},{p:[88,13],q:[112,13],e:[-1,1]}],[["bell","p"],["bell","q"]]),
+ pk:mv({a:[78,130],b:[80,130],p:[148,132],q:[150,132]},[{h:[101,83.6],s:[126,109.5]},{h:[107,87.5],s:[134,111.5]}]),
+ wl:mv(F0,[{p:[74,36],q:[126,36],e:[-1,1]},{p:[82,15],q:[118,15],e:[-1,1]}],[["back"]]),
+ bp:mv(F0,[{p:[90,58],q:[110,58]},{p:[59,49],q:[141,49]}],[["link"]]),
+ wr:mv({h:[104,128],a:[52.5,129],b:[54,129]},[{s:[140,127],p:[152,131],q:[154,131],e:[-1,-1]},{s:[139,121],p:[150,110],q:[152,110],e:[-1,-1]}]),
+ sw:mv({h:[104,128],s:[139,121],a:[52.5,129],b:[54,129],e:[-1,-1]},[{p:[171,115],q:[172,115]},{p:[146,114],q:[148,114]}]),
+ hh:mv(A0,[{p:[106,76],q:[108,76]},{...hin,p:[91,82],q:[93,82]}]),
+ hp:mv(A0,[{p:[107,77],q:[109,77]},{...hin,p:[110,99],q:[112,99]}],[["bag","p",0,8]]),
+ hd:mv(A0,[{p:[107,77],q:[109,77]},{...hin,p:[110,99],q:[112,99]}],[["bell","p"]]),
+ hs:mv({...A0,a:[106,132],b:[80,126]},[{h:[100,82],p:[107,78],q:[109,78]},{...hin,h:[88,87],p:[114,100],q:[116,100]}],[["bag","p",0,8]]),
+ wp:mv({},[{...ln(96,132,24),a:[96,132],b:[98,132],q:[147,40],p:[118,78],e:[1,1]},{...ln(96,132,21),t:29,a:[96,132],b:[98,132],q:[147,40],p:[118,78],e:[1,1]}],[["wall",150]]),
+ ts:mv({},[{...ln(70,132,40.5),a:[70,132],b:[72,132],q:[134,97],p:[122,34]},{...ln(70,132,43),t:37,a:[70,132],b:[72,132],q:[134,97],p:[122,34]}],[["table",128]]),
+ fs:mv({},[{...ln(50,127,80),a:[50,127],b:[52,127],q:[150,131],p:[134,83]},{...ln(50,127,85),t:74,a:[50,127],b:[52,127],q:[150,131],p:[134,85]}]),
+ sm:mv({...F0,L:17,h:[100,102],a:[88,132],b:[112,132],p:[84,94],q:[116,94]},[{},{t:-20,p:[70,100],q:[108,94]},{},{t:20,p:[92,94],q:[130,100]}],[["stool"]]),
+ wm:mv(wallP(13),[{},{a:[112,108]},{},{b:[114,108]}],[["wall",150]]),
+ tm:mv(tabP(40.5),[{},{a:[106,118]},{},{b:[108,118]}],[["table",128]]),
+ mc:mv(flP(72.5),[{d:1500},{a:[110,124]},{d:1500},{b:[112,124]}]),
+ march:mv(A0,[{},{a:[108,108],q:[118,58],p:[90,74]},{},{b:[112,108],p:[118,58],q:[90,74]}],[],{ms:650}),
+ circle:mv(A0,[...Array(12)].map((_,i)=>{const g=i*30*R3,c=[100+32.5*Math.sin(g),45+32.5*Math.cos(g)];return{p:c,q:[c[0]+2,c[1]],hold:0,lin:1}}),[],{ms:260}),
+ heel:mv(A0,[{p:[128,60],q:[128,58]},{h:[101,76],a:[99,127],b:[104,127],toe:[6,6],p:[128,58],q:[128,56]}],[["wall",131]]),
+ chest:mv(A0,[{p:[74,44],e:[-1,1]},{h:[104,81],t:3,a:[98,132],b:[103,132],p:[74,46],e:[-1,1],hold:1500}],[["wall",71,1]]),
+ ham:mv({...A0,a:[120,130],b:[94,132],toeA:[5,-6]},[{h:[98,84],t:4,p:[106,80],q:[104,80]},{h:[90,88],t:42,p:[112,92],q:[108,92],hold:1500}]),
+ hip:mv({...A0,a:[122,132],b:[78,126]},[{h:[98,87],p:[106,82],q:[108,82]},{h:[104,90],t:-4,p:[106,84],q:[108,84],hold:1500}]),
+ taps:mv(F0,[{},{a:[75.5,128],p:[66,30],q:[134,30],e:[-1,1]},{},{b:[124.5,128],p:[66,30],q:[134,30],e:[-1,1]}],[],{ms:600}),
+ punch:mv({...A0,a:[90,132],b:[114,132],h:[101,83],p:[112,50],q:[116,48]},[{},{p:[133,49]},{},{q:[134,47]}],[],{ms:420}),
+ heeltap:mv({...A0},[{},{a:[120,129],toeA:[5,-6],h:[98,82]},{},{b:[122,129],toeB:[5,-6],h:[98,82]}],[],{ms:600}),
+ walk:mv(A0,[{h:[100,84],a:[119,130],b:[80,127],p:[90,75],q:[118,68]},{b:[96,122],p:[102,78],q:[106,78]},{h:[100,84],b:[119,130],a:[80,127],q:[90,75],p:[118,68]},{a:[96,122],p:[106,78],q:[102,78]}],[],{ms:420})
+};
+function pose(f){
+ const o=f.front?1:0,h=f.h,t=f.s?Math.atan2(f.s[0]-h[0],h[1]-f.s[1]):f.t*R3,s=[h[0]+36*Math.sin(t),h[1]-36*Math.cos(t)];
+ const ik=(a,b,l,g)=>{let x=b[0]-a[0],y=b[1]-a[1],D=Math.hypot(x,y)||.01;const d=Math.min(D,2*l-.05);x/=D;y/=D;const m=Math.sqrt(l*l-d*d/4)*g;return[a,[a[0]+x*d/2-y*m,a[1]+y*d/2+x*m],[a[0]+x*d,a[1]+y*d],D-d]};
+ const k=f.k||[-1,-1],e=f.e||[1,1],off=(c,w)=>[c[0]+w*Math.cos(t),c[1]+w*Math.sin(t)];
+ const r={h,s,head:[s[0]+13*Math.sin(t+(f.n||0)*R3),s[1]-13*Math.cos(t+(f.n||0)*R3)],a:ik(off(h,-5*o),f.a,f.L||26,k[0]),b:ik(off(h,5*o),f.b,f.L||26,k[1]),p:ik(off(s,-9*o),f.p,17,e[0]),q:ik(off(s,9*o),f.q,17,e[1])};
+ for(const c of["a","b"]){const[,K,F]=r[c],T=f["toe"+c.toUpperCase()]||f.toe;r["f"+c]=T?[F[0]+T[0],F[1]+T[1]]:o?[F[0]+(c==="a"?-4:4),F[1]+3]:F[1]>=130.5&&K[1]<F[1]-6?[F[0]+8,F[1]+2]:[F[0]+(F[1]-K[1])/26*8,F[1]-(F[0]-K[0])/26*8]}
+ return r;
+}
+const mix=(a,b,u)=>{const o={...a};for(const k of["h","s","a","b","p","q","toeA","toeB","toe"])if(a[k]&&b[k])o[k]=[a[k][0]+(b[k][0]-a[k][0])*u,a[k][1]+(b[k][1]-a[k][1])*u];else if(!["h","a","b","p","q"].includes(k)&&(a[k]||b[k])&&k!=="s")o[k]=u<.5?a[k]:b[k];if(a.t!=null&&b.t!=null)o.t=a.t+(b.t-a.t)*u;return o};
+function at(m,ms){
+ const seg=m.f.map(f=>[(f.d||m.ms||1100),f.hold??(m.ms?60:350)]),T=seg.reduce((x,s)=>x+s[0]+s[1],0);ms%=T;
+ for(let i=0;i<seg.length;i++){const[d,w]=seg[i];if(ms<w)return m.f[i];ms-=w;if(ms<d){const u=ms/d;return mix(m.f[i],m.f[(i+1)%seg.length],m.f[i].lin?u:u*u*(3-2*u))}ms-=d}
+ return m.f[0];
+}
+function draw(id,ms){
+ const m=MV[id],r=pose(at(m,ms)),n=x=>x.toFixed(1),pt=v=>v.map(c=>n(c[0])+","+n(c[1])).join(" "),pl=(v,c)=>`<polyline class="${c}" points="${pt(v)}"/>`,rc=(x,y,w,h,c="pr",q=1)=>`<rect class="${c}" x="${n(x)}" y="${n(y)}" width="${w}" height="${h}" rx="${q}"/>`;
+ let bk=rc(15,135,170,2),fr="";
+ for(const[k,x,y,z]of m.props){
+  if(k==="wall")bk+=rc(y?x-4:x,12,4,123);
+  if(k==="table")bk+=rc(x,99,52,4)+rc(x+42,103,4,32);
+  if(k==="chair"){const l=y>0?x:x-28;bk+=rc(l,107,28,3)+rc(l,110,3,25)+rc(l+25,110,3,25)+rc(y>0?l-1:l+26,76,3,32)}
+  if(k==="stool")bk+=rc(82,104,36,3)+rc(84,107,3,28)+rc(113,107,3,28);
+  if(k==="step")bk+=rc(x,118,50,17);
+  if(k==="rail")bk+=pl([[106,71],[166,41]],"pl")+pl([[160,44],[160,118]],"pl");
+  if(k==="bar")bk+=rc(70,20,76,4)+rc(72,20,3,115)+rc(141,20,3,115);
+  if(k==="back")bk=rc(50,8,100,127,"bk",4)+bk;
+  if(k==="band")fr+=pl([r[x][2],y],"bd");if(k==="link")fr+=pl([r.p[2],r.q[2]],"bd");
+  if(k==="bag"){const c=r[x][2];fr+=rc(c[0]-8+y,c[1]-9+z,16,19,"ob",5)}
+  if(k==="bell"){const c=r[x][2];fr+=rc(c[0]-8,c[1]-1.5,16,3,"ob")+rc(c[0]-9,c[1]-5,5,10,"ob",2)+rc(c[0]+4,c[1]-5,5,10,"ob",2)}
+ }
+ const leg=c=>[...r[c].slice(0,3),r["f"+c]],fa=m.f[0].front?"n":"f",sh=m.f[0].front?pl([r.p[0],r.q[0]],"n")+pl([r.a[0],r.b[0]],"n"):"";
+ return bk+pl(r.q.slice(0,3),fa)+pl(leg("b"),fa)+pl([r.h,r.s],"to")+sh+`<circle class="hd" cx="${n(r.head[0])}" cy="${n(r.head[1])}" r="8"/>`+pl(leg("a"),"n")+pl(r.p.slice(0,3),"n")+fr;
+}
+const fig=id=>MV[id]?`<svg class="fig" data-m="${id}" viewBox="10 -2 180 142" aria-hidden="true">${draw(id,1)}</svg>`:"";
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+let lastF=0;(function loopF(now){requestAnimationFrame(loopF);if(calm.matches||now-lastF<33)return;lastF=now;for(const s of document.querySelectorAll(".fig")){const b=s.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)s.innerHTML=draw(s.dataset.m,now)}})(0);
 
 /* ---------- questionnaire ---------- */
 const HEALTH={
@@ -194,17 +310,17 @@ function targets(){
 }
 function steps(k,w){
  const p=P0(),f=phase(w),M=p.mins*60,short=p.mins<=20,o=[{k:"rest",n:["Get ready","Hazırlan"],c:["Clear some space and grab water.","Biraz yer aç, suyunu al."],s:10}];
- if(k==="W"){const e=Math.min(240,Math.round(M/7));return o.concat([{k:"work",n:["Easy pace","Rahat tempo"],c:["Loosen up.","Isın."],s:e},{k:"work",n:["Brisk pace","Tempolu"],c:["You can talk, but not sing.","Konuşabilirsin ama şarkı söyleyemezsin."],s:M-120-2*e},{k:"work",n:["Easy pace","Rahat tempo"],c:["Let your breathing settle.","Nefesin sakinleşsin."],s:e}])}
+ if(k==="W"){const e=Math.min(240,Math.round(M/7));return o.concat([{k:"work",n:["Easy pace","Rahat tempo"],c:["Loosen up.","Isın."],m:"walk",s:e},{k:"work",n:["Brisk pace","Tempolu"],c:["You can talk, but not sing.","Konuşabilirsin ama şarkı söyleyemezsin."],m:"walk",s:M-120-2*e},{k:"work",n:["Easy pace","Rahat tempo"],c:["Let your breathing settle.","Nefesin sakinleşsin."],m:"walk",s:e}])}
  const cool=short?COOL.slice(0,2):COOL,ws=short?30:45,cs=short?40:50,room=M-4*ws-15-cool.length*cs;
- WARM.forEach(([n,c])=>o.push({k:"work",n,c,s:ws,g:["Warm-up","Isınma"]}));
- if(k==="I"){const N=Math.max(3,Math.min(f.i,Math.floor(room/80)));for(let i=0;i<N;i++)o.push({k:"work",n:INT[i%4][0],c:INT[i%4][1],s:40,g:[`Interval ${i+1} of ${N}`,`Interval ${i+1}/${N}`]},{k:"rest",n:["Easy march","Rahat yürüyüş"],c:["Slow down and breathe.","Yavaşla ve nefes al."],s:40})}
+ WARM.forEach(([n,c,m])=>o.push({k:"work",n,c,m,s:ws,g:["Warm-up","Isınma"]}));
+ if(k==="I"){const N=Math.max(3,Math.min(f.i,Math.floor(room/80)));for(let i=0;i<N;i++)o.push({k:"work",n:INT[i%4][0],c:INT[i%4][1],m:INT[i%4][2],s:40,g:[`Interval ${i+1} of ${N}`,`Interval ${i+1}/${N}`]},{k:"rest",n:["Easy march","Rahat yürüyüş"],c:["Slow down and breathe.","Yavaşla ve nefes al."],m:"march",s:40})}
  else{
   const x=slots(k),len=r=>r*x.length*(f.on+f.off)-f.off+(r-1)*f.br;let R=f.r+(p.mins>=40&&w>4?1:0);while(R>1&&len(R)>room+15)R--;
   for(let r=1;r<=R;r++)x.forEach((s,i)=>{o.push({k:"work",x:s,s:f.on,g:[`Round ${r} of ${R}`,`Tur ${r}/${R}`]});
    if(i<x.length-1)o.push({k:"rest",n:["Rest","Dinlen"],s:f.off});else if(r<R)o.push({k:"rest",n:["Round break","Tur arası"],c:["Sip water.","Bir yudum su iç."],s:f.br+f.off})});
  }
  o.push({k:"rest",n:["Shake it out","Gevşe"],c:["Cool-down next.","Sırada soğuma var."],s:15});
- cool.forEach(([n,c])=>o.push({k:"work",n,c,s:cs,g:["Cool-down","Soğuma"]}));
+ cool.forEach(([n,c,m])=>o.push({k:"work",n,c,m,s:cs,g:["Cool-down","Soğuma"]}));
  return o;
 }
 const mins=(k,w)=>Math.round(steps(k,w).reduce((a,s)=>a+s.s,0)/60);
@@ -385,7 +501,7 @@ function vPlan(){
  if(onHold(P0()))return `<h1>Plan</h1>`+holdCard();const w=weekOf(iso());
  return `<h1>${L("Your plan","Planın")}</h1><p class="mut">${pick(GOAL[P0().goal])} · ${order().length} ${L("days","gün")} · ${P0().mins} ${L("min","dk")}</p>
  <div class="card"><h3>${L("How it progresses","Nasıl ilerler")}</h3><p>${L("Week 1 is light. Rounds grow until week 9, as far as your session length allows. Finish each set feeling you had 2 or 3 good reps left. After a workout, mark moves that were too easy or too hard and the app changes them. For any area that needs care, move up only if it is not more painful or swollen the next morning.","1. hafta hafiftir. Tur sayısı, sürenin izin verdiği kadar 9. haftaya dek artar. Her seti 2-3 tekrar daha yapabilecekken bitir. Antrenmandan sonra çok kolay veya çok zor gelenleri işaretle, uygulama değiştirir. Dikkat isteyen bölgelerde, ertesi sabah ağrı veya şişlik artmadıysa zorlaştır.")}</p></div>
- ${order().filter(k=>S[k].x).map(k=>`<div class="card"><h3>${pick(S[k].n)} · ${mins(k,w)} ${L("min","dk")}</h3>${slots(k).map(x=>{const e=move(x);return `<div class="ex"><b>${pick(e.n)}</b> <span class="mut">${L("level","seviye")} ${level(x)+1}/${avail(x).length}</span><p class="mut">${pick(e.c)}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(pick(e.n)+L(" exercise form"," hareketi nasıl yapılır"))}" target="_blank" rel="noopener noreferrer">${L("Find a video","Video bul")}</a></div>`}).join("")}</div>`).join("")}
+ ${order().filter(k=>S[k].x).map(k=>`<div class="card"><h3>${pick(S[k].n)} · ${mins(k,w)} ${L("min","dk")}</h3>${slots(k).map(x=>{const e=move(x);return `<div class="ex">${fig(e.id)}<b>${pick(e.n)}</b> <span class="mut">${L("level","seviye")} ${level(x)+1}/${avail(x).length}</span><p class="mut">${pick(e.c)}</p><a href="${yt(e.n)}" target="_blank" rel="noopener noreferrer">${L("Find a video","Video bul")}</a></div>`}).join("")}</div>`).join("")}
  <div class="card"><h3>${L("Eating","Beslenme")}</h3><ul><li>${L("Protein at every meal: eggs, yoghurt, chicken, fish, lentils","Her öğünde protein: yumurta, yoğurt, tavuk, balık, mercimek")}</li><li>${L("Plenty of vegetables, fruit and water","Bol sebze, meyve ve su")}</li></ul></div>
  <div class="card"><h3>${L("When to stop","Ne zaman durmalı")}</h3><p>${L("Chest pain, fainting or unusual breathlessness: stop and call emergency services (112). If a joint swells, locks or gives way, stop leg or arm work and see a doctor.","Göğüs ağrısı, bayılma veya olağandışı nefes darlığında dur ve 112'yi ara. Bir eklem şişer, kilitlenir veya boşalırsa o bölgeyi çalıştırmayı bırak ve doktora görün.")}</p></div>`;
 }
@@ -430,13 +546,14 @@ function start(k){
  try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
  wake();document.body.style.overflow="hidden";$("#play").hidden=false;go(0);P.iv=setInterval(tick,200);
 }
+const figOf=s=>s?(s.x?move(s.x).id:s.m):"",yt=n=>"https://www.youtube.com/results?search_query="+encodeURIComponent(pick(n)+L(" exercise form"," hareketi nasıl yapılır"));
 const info=s=>s.x?move(s.x):s,txt=a=>a?pick(a):"";
 function go(i,from=Date.now()){if(i>=P.list.length)return finish();P.i=Math.max(0,i);P.last=null;P.left=P.list[P.i].s*1000;P.end=from+P.left;drawStep()}
 function drawStep(){
- const s=P.list[P.i],a=info(s),n=P.list[P.i+1],up=n&&info(n);
+ const s=P.list[P.i],a=info(s),n=P.list[P.i+1],up=n&&info(n),show=figOf(s)?s:n,name=show&&info(show).n;
  $("#play").className=s.k;
  $("#play").innerHTML=`<div class="row"><span class="mut">${pick(S[P.s].n)}${s.g?" · "+pick(s.g):""}</span><button data-a="quit">${L("End","Bitir")}</button></div><div class="bar" style="margin-top:12px"><i style="width:${P.i/P.list.length*100}%"></i></div>
- <div class="mid"><h1>${txt(a.n)}</h1><div id="clock" role="timer"></div><p>${txt(a.c)}</p>${up?`<p class="mut">${L("Next","Sırada")}: <b>${txt(up.n)}</b>${s.k==="rest"&&n.x?"<br>"+txt(up.c):""}</p>`:""}</div>
+ <div class="mid">${fig(figOf(show)||"")}<h1>${txt(a.n)}</h1><div id="clock" role="timer"></div><p>${txt(a.c)}</p>${up?`<p class="mut">${L("Next","Sırada")}: <b>${txt(up.n)}</b>${s.k==="rest"&&n.x?"<br>"+txt(up.c):""}</p>`:""}${figOf(show)&&P.s!=="W"?`<a class="btn" data-a="video" href="${yt(name)}" target="_blank" rel="noopener noreferrer">${L("Watch a video","Videosunu izle")}</a>`:""}</div>
  <div class="ctl"><button data-a="prev">${L("Back","Geri")}</button><button class="pri" data-a="pause">${pLabel()}</button><button data-a="skip">${L("Skip","Geç")}</button></div>`;clock();
 }
 const pLabel=()=>P.run?L("Pause","Duraklat"):L("Resume","Devam");
@@ -457,6 +574,7 @@ function closeP(){clearInterval(P?.iv);P=null;lock?.release?.().catch(()=>{});lo
 /* ---------- actions ---------- */
 const famDo=async f=>{try{await f();await loadFamily()}catch(e){$("#famErr").textContent=why(e)}};
 const act={
+ video:()=>pause(false),
  tab:v=>{tab=v;freshCode=null;if(v==="family")people=null;render();scrollTo(0,0)},start,
  lang:()=>{if(quiz&&$("#fQuiz"))keepDraft();lang=lang==="tr"?"en":"tr";put("fam.lang",lang);render()},
  mode:()=>{mode=mode==="up"?"in":"up";render()},retry:boot,sync,
