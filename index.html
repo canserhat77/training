@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://*.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="30 Minutes">
+<title>30 Minutes</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f4f3;--card:#fff;--ink:#14201c;--mut:#586862;--line:#d8e0dc;--acc:#0b6b4e;--on:#fff;--soft:#dcece5;--rest:#8a4b00;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#1a2320;--ink:#edf3f0;--mut:#a0b0a9;--line:#2f3b36;--acc:#64d2a6;--on:#08231a;--soft:#203a30;--rest:#f0b35e;--bad:#ff9b92}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:18px;margin:28px 0 10px}
+h3{font-size:16px;margin:0}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on);width:100%}
+.bad{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 0}
+input,select{display:block;width:100%;min-width:0;min-height:46px;font:inherit;font-size:16px;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);-webkit-appearance:none;appearance:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.sess{width:100%;text-align:left;display:flex;gap:12px;align-items:center;margin:8px 0;font-weight:400;padding:12px 14px}
+.sess b{display:block}
+.sess>span:nth-child(2){flex:1}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:700}
+.done .tick{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;flex:1;max-width:130px;min-width:0;color:var(--mut);padding:8px 2px;font-size:14px}
+nav button[aria-current]{color:var(--acc);background:var(--soft)}
+li{margin:6px 0}
+ul,ol{padding-left:20px;margin:8px 0}
+.ex{padding:12px 0;border-top:1px solid var(--line)}
+.ex:first-child{border:0}
+a{color:var(--acc)}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+svg text{fill:var(--mut);font-size:12px}
+#play{position:fixed;inset:0;background:var(--bg);z-index:9;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center}
+#play .mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:auto;width:100%}
+#clock{font-size:clamp(88px,30vw,150px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:var(--acc);margin:16px 0}
+.rest #clock{color:var(--rest)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ctl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.seg button{padding:8px 4px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.opt{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:16px;margin:8px 0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.opt input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;appearance:auto;-webkit-appearance:auto;accent-color:var(--acc)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}legend{font-weight:600;padding:0}
+.lang{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;min-height:44px;padding:6px 12px;font-size:14px}
+.code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
+.note{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}
+main{position:relative}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<nav id="nav" aria-label="Sections"></nav>
+<div id="play" hidden></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* Public file: contains no personal data. Everyone's data is in the database, behind their login. */
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let lang=get("fam.lang",(navigator.language||"").startsWith("tr")?"tr":"en");
+const L=(en,tr)=>lang==="tr"?tr:en,pick=a=>a[lang==="tr"?1:0];
+
+/* ---------- exercises: id|en|tr|cue en|cue tr|needs|avoid ---------- */
+const EX={};{let k;for(const l of `squat
+sit|Chair sit-to-stand|Sandalyeden kalkma|Stand up from a high, stable chair and sit back slowly. Weight even on both legs.|Yüksek ve sağlam bir sandalyeden kalk, yavaşça geri otur. Ağırlık iki bacakta eşit olsun.||
+sqc|Squat to chair|Sandalyeye squat|Tap the chair and stand up. Knees follow the toes. Stay in a pain-free range.|Sandalyeye hafifçe değ ve kalk. Dizler ayak uçlarını takip etsin. Ağrısız aralıkta kal.||
+sqs|Slow squat to chair|Yavaş sandalye squat|Three seconds down, light tap, stand up.|Üç saniyede in, hafifçe değ, kalk.||
+sqb|Backpack squat to chair|Sırt çantalı sandalye squat|Hug a backpack with a few books. Same slow, pain-free squat.|İçinde birkaç kitap olan çantaya sarıl. Aynı yavaş ve ağrısız hareket.|pack|b
+sqd|Goblet squat|Goblet squat|Hold one dumbbell at your chest. Chest up, knees follow the toes.|Bir dambılı göğsünde tut. Göğüs dik, dizler ayak uçlarını takip etsin.|db|kbh
+push
+pw|Wall push-up|Duvarda şınav|Hands on the wall, body straight, chest to the wall.|Eller duvarda, vücut düz, göğsünü duvara yaklaştır.||
+pt|Table push-up|Masada şınav|Hands on a sturdy, fixed table. Body in one line.|Eller sağlam ve kaymayan bir masada. Vücut tek çizgi.|table|w
+pc|Low-chair push-up|Sandalyede şınav|Hands on a sturdy seat pushed against a wall. Body in one line.|Eller duvara dayalı sağlam bir sandalyede. Vücut tek çizgi.||wsf
+pd|Dumbbell floor press|Yerde dambıl press|On your back, press the dumbbells up, lower until the elbows touch the floor.|Sırtüstü yat, dambılları yukarı it, dirsekler yere değene kadar indir.|db|sf
+pf|Push-up|Şınav|Chest close to the floor, elbows about 45 degrees.|Göğüs yere yakın, dirsekler yaklaşık 45 derece.||wsfb
+ps|Slow push-up|Yavaş şınav|Three seconds down, one second pause, push up.|Üç saniyede in, bir saniye bekle, it.||wsfb
+row
+el|Wall elbow press|Duvara dirsek itme|Stand with your back to the wall. Press the elbows into it and squeeze the shoulder blades.|Sırtını duvara ver. Dirseklerini duvara bastır, kürek kemiklerini sık.||
+rb|Band row|Direnç bandıyla çekiş|Loop the band around a fixed point. Pull the elbows back.|Bandı sabit bir noktaya geçir. Dirsekleri geriye çek.|band|
+r2|Two-hand backpack row|İki elle çanta çekiş|Hinge at the hips with a flat back. Pull a light backpack to your belly.|Kalçadan öne eğil, sırt düz. Hafif çantayı karnına çek.|pack|b
+r1|One-arm backpack row|Tek kol çanta çekiş|One hand on a chair. Pull the bag to your hip. Switch sides halfway.|Bir el sandalyede. Çantayı kalçana çek. Yarıda taraf değiştir.|pack|
+rd|Dumbbell row|Dambıl çekiş|One hand on a chair. Pull the dumbbell to your hip. Switch sides halfway.|Bir el sandalyede. Dambılı kalçana çek. Yarıda taraf değiştir.|db|
+ru|Slow pull-up lowering|Barfikste yavaş iniş|Step up to the top position, lower yourself slowly.|Bir basamakla yukarı çık, kendini yavaşça indir.|bar|swk
+bridge
+gb|Glute bridge|Köprü|On your back, feet flat. Lift the hips and squeeze for one second.|Sırtüstü yat, ayaklar yerde. Kalçayı kaldır, bir saniye sık.||f
+gm|Bridge march|Köprüde yürüyüş|Hold the bridge and lift one foot at a time. Hips stay level.|Köprüde kal, ayakları sırayla kaldır. Kalça düz kalsın.||fb
+gs|Single-leg bridge|Tek bacak köprü|One foot down, other leg straight. Switch sides halfway.|Bir ayak yerde, diğer bacak düz. Yarıda taraf değiştir.||fbk
+hx|Standing back leg lift|Ayakta geriye bacak kaldırma|Hold a wall. Lift one leg straight back, body still. Switch sides halfway.|Duvara tutun. Bir bacağı geriye kaldır, gövde sabit. Yarıda taraf değiştir.|*|
+core
+db|Dead bug|Ölü böcek|On your back, lower the opposite arm and leg. Lower back stays on the floor.|Sırtüstü yat, çapraz kol ve bacağı indir. Bel yerde kalsın.||f
+tp|Table plank|Masada plank|Forearms on a sturdy, fixed table. Body in one line, keep breathing.|Ön kollar sağlam ve kaymayan bir masada. Vücut tek çizgi, nefes al.|table|s
+pl|Plank|Plank|Forearms and toes, straight line. Stop if the lower back sags.|Ön kollar ve ayak uçları, düz çizgi. Bel çökerse dur.||sbf
+st|Seated knee lifts|Oturarak diz kaldırma|Sit tall on a chair, lift one knee at a time without leaning back.|Sandalyede dik otur, geriye yaslanmadan dizleri sırayla kaldır.|*|
+lunge
+sl|Standing side leg raise|Ayakta yana bacak kaldırma|Hold a wall. Lift one leg out to the side, body still. Switch sides halfway.|Duvara tutun. Bir bacağı yana kaldır, gövde sabit. Yarıda taraf değiştir.||
+ws|Shallow wall sit|Hafif duvar oturuşu|Back on the wall, slide down only a little. Hold and breathe. Come up if the knee hurts.|Sırt duvarda, yalnızca biraz aşağı kay. Bekle ve nefes al. Diz ağrırsa yüksel.||
+su|Low step-up|Basamağa çıkma|Use the bottom stair and hold the rail. Slow up, slow down. Switch sides halfway.|En alt basamağı kullan, korkuluğa tutun. Yavaş çık, yavaş in. Yarıda taraf değiştir.|stairs|a
+sp|Supported split squat|Destekli split squat|Hold a wall. Drop the back knee straight down. Switch sides halfway.|Duvara tutun. Arka dizi dik aşağı indir. Yarıda taraf değiştir.||kh
+rl|Reverse lunge|Geriye hamle|Step back, drop the knee softly, return. Alternate legs.|Geriye adım at, dizi yavaşça indir, geri dön. Bacak değiştir.||kha
+press
+ar|Arm raises|Kol kaldırma|Raise both arms to shoulder height, lower slowly.|İki kolu omuz hizasına kaldır, yavaşça indir.||s
+pp|Backpack press|Çantayla omuz press|Press a light bag from chest to overhead. Ribs down.|Hafif çantayı göğüsten yukarı it. Beli çukurlaştırma.|pack|s
+dp|Dumbbell press|Dambıl omuz press|Press the dumbbells overhead. Do not lean back.|Dambılları yukarı it. Geriye yaslanma.|db|s
+pk|Pike push-up|Pike şınav|Hips high, lower the top of the head toward the floor.|Kalça yukarıda, başının üstünü yere yaklaştır.||swfb
+back
+wl|Standing wall slide|Duvarda kol kaydırma|Back to the wall, slide the arms up and down in a comfortable range.|Sırt duvarda, kolları rahat aralıkta yukarı aşağı kaydır.||
+bp|Band pull-apart|Bandı açma|Hold the band in front, pull the hands apart, return slowly.|Bandı önünde tut, elleri yana aç, yavaşça dön.|band|s
+wr|Face-down W raise|Yüzüstü W kaldırma|Lie face down. Lift the bent arms and squeeze the shoulder blades.|Yüzüstü yat. Bükülü kolları kaldır, kürek kemiklerini sık.||fs
+sw|Swimmer pull|Yüzüstü çekiş|Face down. Reach forward, then pull the elbows to the ribs.|Yüzüstü yat. İleri uzan, dirsekleri kaburgalara çek.||fsb
+hinge
+hh|Hands-on-hips hinge|Kalçadan eğilme|Soft knees. Push the hips back, flat back, stand tall.|Dizler hafif bükük. Kalçayı geri it, sırt düz, doğrul.||
+hp|Backpack deadlift|Çantayla deadlift|Hold the bag in front, slide it down the thighs with a flat back.|Çantayı önde tut, sırt düz, uyluk boyunca indir.|pack|b
+hd|Dumbbell deadlift|Dambıl deadlift|Dumbbells close to the legs, flat back, push the hips back.|Dambıllar bacağa yakın, sırt düz, kalçayı geri it.|db|b
+hs|Staggered deadlift|Adımlı deadlift|Hold the bag. Most weight on the front leg. Switch sides halfway.|Çantayı tut. Ağırlığın çoğu ön bacakta. Yarıda taraf değiştir.|pack|bha
+side
+wp|Wall side plank|Duvarda yan plank|Forearm on the wall, feet away, body straight. Switch sides halfway.|Ön kol duvarda, ayaklar uzakta, vücut düz. Yarıda taraf değiştir.||s
+ts|Table side plank|Masada yan plank|Hand on a sturdy, fixed table, body straight. Switch sides halfway.|El sağlam ve kaymayan bir masada, vücut düz. Yarıda taraf değiştir.|table|sw
+fs|Side plank|Yan plank|Forearm and feet, straight line. Switch sides halfway.|Ön kol ve ayaklar, düz çizgi. Yarıda taraf değiştir.||sfbk
+sm|Seated side reach|Oturarak yana uzanma|Sit tall, reach one hand toward the floor, come back slowly. Alternate.|Dik otur, bir elini yere doğru uzat, yavaşça dön. Taraf değiştir.|*|
+climb
+wm|Wall march|Duvarda yürüyüş|Hands on the wall. Lift one knee at a time, slow and controlled.|Eller duvarda. Dizleri sırayla, yavaş ve kontrollü kaldır.||
+tm|Table march|Masada yürüyüş|Hands on a sturdy, fixed table, body in one line. Lift one knee at a time.|Eller sağlam ve kaymayan bir masada, vücut tek çizgi. Dizleri sırayla kaldır.|table|ws
+mc|Slow mountain climber|Yavaş mountain climber|Push-up position, slow knee to chest.|Şınav pozisyonunda dizini yavaşça göğsüne çek.||wskfb`.split("\n")){if(!l.includes("|")){EX[k=l]=[];continue}const[id,a,b,c,d,need,avoid]=l.split("|");EX[k].push({id,n:[a,b],c:[c,d],need,avoid})}}
+const S={
+ A:{n:["Strength A","Kuvvet A"],d:["Legs, chest, back, core","Bacak, göğüs, sırt, karın"],x:["squat","push","row","bridge","core"]},
+ W:{n:["Brisk walk","Tempolu yürüyüş"],d:["Flat ground, comfortable shoes","Düz zemin, rahat ayakkabı"]},
+ B:{n:["Strength B","Kuvvet B"],d:["Legs, shoulders, upper back","Bacak, omuz, üst sırt"],x:["lunge","press","hinge","back","side"]},
+ C:{n:["Strength C","Kuvvet C"],d:["Full body","Tüm vücut"],x:["squat","push","hinge","row","climb"]},
+ I:{n:["Low-impact intervals","Hafif interval"],d:["No jumping or twisting","Zıplama ve dönme yok"]}
+};
+const WARM=[[["March on the spot","Yerinde yürüyüş"],["Swing your arms.","Kollarını salla."]],[["Arm circles","Kol çevirme"],["Slow, both directions, comfortable range.","Yavaş, iki yöne, rahat aralıkta."]],[["Hip hinges","Kalçadan eğilme"],["Hands on hips, push the hips back.","Eller belde, kalçayı geri it."]],[["Heel raises","Topuk kaldırma"],["Hold a wall. Slowly up and down.","Duvara tutun. Yavaşça yüksel ve in."]]];
+const COOL=[[["Chest stretch","Göğüs esnetme"],["Hand on a door frame, turn away. Switch halfway.","El kapı kasasında, diğer yöne dön. Yarıda değiştir."]],[["Hamstring stretch","Arka bacak esnetme"],["Heel forward, soft knee, hinge gently. Switch halfway.","Topuk önde, diz hafif bükük, öne eğil. Yarıda değiştir."]],[["Standing hip stretch","Ayakta kalça esnetme"],["Short split stance, back heel up, tuck the hips. Switch halfway.","Kısa adım, arka topuk yukarıda, kalçayı içe al. Yarıda değiştir."]]];
+const INT=[[["Brisk march","Hızlı yürüyüş"],["Comfortable knee height, arms pumping.","Dizler rahat yükseklikte, kollar hareketli."]],[["Side taps","Yana dokunuş"],["Tap one foot out to the side. No jump.","Bir ayağı yana dokundur. Zıplama yok."]],[["Straight punches","Düz yumruk"],["Feet planted, no twisting.","Ayaklar sabit, dönme yok."]],[["Heel taps","Topuk dokunuş"],["Tap one heel in front, then the other.","Topukları sırayla öne dokundur."]]];
+const phase=w=>w<=1?{n:["First week","İlk hafta"],r:2,on:40,off:20,br:60,i:6}:w<=4?{n:["Foundation","Temel"],r:3,on:40,off:20,br:60,i:8}:w<=8?{n:["Build","Gelişim"],r:4,on:40,off:20,br:40,i:10}:{n:["Push","Güçlenme"],r:4,on:45,off:15,br:40,i:12};
+
+/* ---------- questionnaire ---------- */
+const HEALTH={
+ heart:["Heart condition, chest pain, fainting or unusual breathlessness","Kalp hastalığı, göğüs ağrısı, bayılma veya olağandışı nefes darlığı"],
+ surg:["Surgery in the last 12 months, or still in rehab","Son 12 ayda ameliyat veya süren rehabilitasyon"],
+ preg:["Pregnant, breastfeeding, or gave birth in the last 6 months","Hamilelik, emzirme veya son 6 ayda doğum"],
+ meds:["Diabetes medicine, kidney disease or uncontrolled blood pressure","Diyabet ilacı, böbrek hastalığı veya kontrolsüz tansiyon"],
+ other:["A doctor told me to limit exercise","Doktor egzersizi sınırlamamı söyledi"],
+ food:["A past or current eating disorder","Geçmişte veya şu an yeme bozukluğu"]
+};
+const CARE={k:["Knee","Diz"],h:["Hip or ankle","Kalça veya ayak bileği"],b:["Lower back","Bel"],s:["Shoulder","Omuz"],w:["Wrist","El bileği"],a:["Balance","Denge"],f:["Getting down to the floor","Yere inip kalkmak"]};
+const EQ={table:["Sturdy table that does not slide","Kaymayan sağlam masa"],pack:["Backpack and a few books","Sırt çantası ve birkaç kitap"],stairs:["Stairs with a rail","Korkuluklu merdiven"],band:["Resistance band","Direnç bandı"],db:["Dumbbells","Dambıl"],bar:["Pull-up bar","Barfiks barı"]};
+const GOAL={lose:["Lose fat and build muscle","Yağ yakmak ve kas yapmak"],muscle:["Build muscle and strength","Kas ve güç kazanmak"],fit:["Feel fitter and healthier","Daha zinde ve sağlıklı olmak"]};
+const LEVEL=[["New or returning after a long break","Yeni veya uzun aradan sonra"],["Some experience","Biraz deneyimli"],["Training regularly","Düzenli çalışıyor"]];
+const noBody=p=>p.health.includes("food")||p.health.includes("preg");
+const onHold=p=>p.health.some(h=>h!=="food")&&!p.clear;
+const bmi=(kg,cm)=>kg/(cm/100)**2;
+
+/* ---------- plan rules ---------- */
+const P0=()=>db.profile;
+const order=()=>{const p=P0(),n=p.health.includes("preg")?Math.min(p.days,4):p.days;return n===2?["A","B"]:n===3?(p.goal==="muscle"?["A","B","C"]:["A","W","B"]):n===4?["A","W","B","C"]:["A","W","B","C","I"]};
+function avail(slot){
+ const p=P0(),care=p.care.concat(p.health.includes("preg")?["f"]:[]);
+ const ok=EX[slot].filter(m=>m.need!=="*"&&(!m.need||p.eq.includes(m.need))&&![...m.avoid].some(c=>care.includes(c)));
+ return ok.length?ok:EX[slot].filter(m=>m.need==="*");
+}
+function level(slot){
+ const p=P0(),a=avail(slot),i=a.findIndex(m=>m.id===db.levels[slot]?.v);
+ return i>=0?i:Math.max(0,Math.min(a.length-1,p.exp-(p.care.length||p.health.length||p.age>=60?1:0)));
+}
+const move=slot=>avail(slot)[level(slot)];
+const slots=k=>S[k].x.filter(s=>avail(s).length);
+function targets(){
+ const p=P0();if(noBody(p)||p.health.includes("meds")||!p.kg)return null;
+ const w=entries("body").filter(e=>e.kg).pop()?.kg||p.kg;if(bmi(w,p.cm)<18.5)return null;
+ const bmr=10*w+6.25*p.cm-5*p.age+(p.sex==="f"?-161:5),tdee=bmr*(p.days<=3?1.4:1.45),lose=p.goal==="lose"&&w>p.target;
+ const k=lose?Math.max(tdee-Math.min(p.age>=65?300:500,tdee*.2),bmr,p.sex==="f"?1200:1500):p.goal==="muscle"?tdee+200:tdee;
+ return{kcal:Math.round(k/50)*50,prot:Math.round((p.goal==="fit"?1.2:1.6)*Math.min(w,p.goal==="lose"?p.target:25*(p.cm/100)**2)/5)*5};
+}
+function steps(k,w){
+ const p=P0(),f=phase(w),M=p.mins*60,short=p.mins<=20,o=[{k:"rest",n:["Get ready","Hazırlan"],c:["Clear some space and grab water.","Biraz yer aç, suyunu al."],s:10}];
+ if(k==="W"){const e=Math.min(240,Math.round(M/7));return o.concat([{k:"work",n:["Easy pace","Rahat tempo"],c:["Loosen up.","Isın."],s:e},{k:"work",n:["Brisk pace","Tempolu"],c:["You can talk, but not sing.","Konuşabilirsin ama şarkı söyleyemezsin."],s:M-120-2*e},{k:"work",n:["Easy pace","Rahat tempo"],c:["Let your breathing settle.","Nefesin sakinleşsin."],s:e}])}
+ const cool=short?COOL.slice(0,2):COOL,ws=short?30:45,cs=short?40:50,room=M-4*ws-15-cool.length*cs;
+ WARM.forEach(([n,c])=>o.push({k:"work",n,c,s:ws,g:["Warm-up","Isınma"]}));
+ if(k==="I"){const N=Math.max(3,Math.min(f.i,Math.floor(room/80)));for(let i=0;i<N;i++)o.push({k:"work",n:INT[i%4][0],c:INT[i%4][1],s:40,g:[`Interval ${i+1} of ${N}`,`Interval ${i+1}/${N}`]},{k:"rest",n:["Easy march","Rahat yürüyüş"],c:["Slow down and breathe.","Yavaşla ve nefes al."],s:40})}
+ else{
+  const x=slots(k),len=r=>r*x.length*(f.on+f.off)-f.off+(r-1)*f.br;let R=f.r+(p.mins>=40&&w>4?1:0);while(R>1&&len(R)>room+15)R--;
+  for(let r=1;r<=R;r++)x.forEach((s,i)=>{o.push({k:"work",x:s,s:f.on,g:[`Round ${r} of ${R}`,`Tur ${r}/${R}`]});
+   if(i<x.length-1)o.push({k:"rest",n:["Rest","Dinlen"],s:f.off});else if(r<R)o.push({k:"rest",n:["Round break","Tur arası"],c:["Sip water.","Bir yudum su iç."],s:f.br+f.off})});
+ }
+ o.push({k:"rest",n:["Shake it out","Gevşe"],c:["Cool-down next.","Sırada soğuma var."],s:15});
+ cool.forEach(([n,c])=>o.push({k:"work",n,c,s:cs,g:["Cool-down","Soğuma"]}));
+ return o;
+}
+const mins=(k,w)=>Math.round(steps(k,w).reduce((a,s)=>a+s.s,0)/60);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const day=s=>{const[a,b,c]=s.split("-").map(Number);return Date.UTC(a,b-1,c)/864e5};
+const loc=()=>lang==="tr"?"tr-TR":"en-GB";
+const nice=s=>new Date(day(s)*864e5).toLocaleDateString(loc(),{day:"numeric",month:"short",timeZone:"UTC"});
+const num=v=>parseFloat(String(v).replace(",","."));
+const weekOf=d=>Math.max(1,Math.floor((day(d)-day(P0().start))/7)+1);
+const entries=t=>Object.entries(db.entries).filter(([,e])=>e.t===t&&!e.del).map(([id,e])=>({id,...e})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.u-b.u);
+const later=o=>Math.max(Date.now(),(o?.u||0)+1);
+const setLvl=(slot,by)=>{const a=avail(slot),m=a[Math.max(0,Math.min(a.length-1,level(slot)+by))];db.levels[slot]={v:m.id,u:later(db.levels[slot])}};
+const add=e=>{db.entries[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={...e,u:Date.now()};save()};
+const fmt=c=>c.replace(/(.{4})(?=.)/g,"$1-");
+const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+
+/* ---------- backend ---------- */
+const C=window.APP_CONFIG||{},URL0=String(C.url||"").trim().replace(/\/(rest|auth)\/v1.*$/,"").replace(/\/+$/,""),KEY0=String(C.key||"").trim();
+function configError(){
+ if(!URL0||!KEY0)return L("This app is not set up yet. Fill in config.js.","Uygulama henüz kurulmadı. config.js dosyasını doldurun.");
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(URL0))return L("The project URL in config.js is not valid.","config.js içindeki proje adresi geçersiz.");
+ let role="";try{role=JSON.parse(atob(KEY0.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role}catch{}
+ if(KEY0.startsWith("sb_secret_")||role==="service_role")return L("STOP: config.js contains a secret key. Delete that key in Supabase now and use the publishable key.","DUR: config.js gizli bir anahtar içeriyor. Bu anahtarı Supabase'de hemen silin ve publishable anahtarı kullanın.");
+ return"";
+}
+const blank=()=>({v:2,profile:null,levels:{},entries:{}});
+let sess=get("fam.sess",null),db=sess?get("fam.data."+sess.uid,null)||blank():blank(),tab="today",syncMsg="",timer=null,quiz=null,mode="in",loaded=!!db.profile,people=null,invites=null,freshCode=null;
+let invite="";{const m=/invite=([0-9A-Za-z-]+)/.exec(location.hash);if(m){invite=m[1];mode="up";history.replaceState(null,"",location.pathname+location.search)}}
+class Err extends Error{constructor(s,j){super(j?.message||j?.msg||j?.error_description||"Error "+s);this.status=s;this.code=j?.error_code||j?.code||""}}
+async function raw(path,{method="GET",body,token,headers={}}={}){
+ const r=await fetch(URL0+path,{method,cache:"no-store",headers:{apikey:KEY0,...(token?{Authorization:"Bearer "+token}:{}),...(body?{"Content-Type":"application/json"}:{}),...headers},body:body&&JSON.stringify(body)});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}
+ if(!r.ok)throw new Err(r.status,j);return j;
+}
+const setSess=j=>{sess={...(sess||{}),access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user?.id||sess.uid,email:j.user?.email||sess?.email};put("fam.sess",sess)};
+let refreshing=null;
+async function token(){
+ if(!sess)throw new Err(401);
+ if(sess.exp>Date.now()+60000)return sess.access;
+ refreshing??=raw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:sess.refresh}}).then(j=>{if(sess)setSess(j)}).catch(e=>{if([400,401,403].includes(e.status))drop();throw e}).finally(()=>refreshing=null);
+ await refreshing;return sess.access;
+}
+const api=async(p,o={})=>raw(p,{...o,token:await token()});
+function drop(){sess=null;put("fam.sess",null);db=blank();people=invites=freshCode=quiz=null;loaded=false;mode="in";tab="today";render()}
+function why(e){
+ if(e instanceof TypeError)return L("No connection. Try again.","Bağlantı yok. Tekrar deneyin.");
+ const c=e.code,m=e.message||"";
+ if(c==="invalid_credentials")return L("Wrong email or password.","E-posta veya şifre yanlış.");
+ if(c==="user_already_exists"||c==="email_exists")return L("This email already has an account. Sign in instead.","Bu e-postanın hesabı var. Giriş yapın.");
+ if(/invalid_invite|Database error saving/.test(m))return L("This invitation code is wrong, used or expired.","Davet kodu yanlış, kullanılmış veya süresi dolmuş.");
+ if(c==="weak_password")return L("Choose a stronger password.","Daha güçlü bir şifre seçin.");
+ if(c==="same_password")return L("Choose a different password.","Farklı bir şifre seçin.");
+ if(c==="email_address_invalid"||c==="validation_failed")return L("Enter a valid email address.","Geçerli bir e-posta girin.");
+ if(e.status===429)return L("Too many attempts. Wait a few minutes.","Çok fazla deneme. Birkaç dakika bekleyin.");
+ if(/confirm|not_authorized/.test(c))return L("The owner must turn off Confirm email in Supabase.","Yönetici Supabase'de Confirm email ayarını kapatmalı.");
+ if(e.status===401||e.status===403)return L("You no longer have access. Sign in again.","Erişiminiz yok. Tekrar giriş yapın.");
+ return L("Something went wrong: ","Bir hata oluştu: ")+m;
+}
+function merge(a,b){
+ b=obj(b);const out={v:2,profile:a.profile,levels:{...a.levels},entries:{...a.entries}};
+ if(b.profile&&(!out.profile||(b.profile.u||0)>(out.profile.u||0)))out.profile=b.profile;
+ for(const k of["levels","entries"])for(const[i,r]of Object.entries(obj(b[k])))if(!out[k][i]||(r.u||0)>(out[k][i].u||0))out[k][i]=r;
+ return out;
+}
+const store=()=>{if(sess)put("fam.data."+sess.uid,db)};
+const save=()=>{store();clearTimeout(timer);timer=setTimeout(sync,800)};
+const setSync=m=>{syncMsg=m;const e=$("#sync");if(e)e.textContent=m};
+let busy=null,again=false;
+function sync(){if(!sess)return Promise.resolve(false);if(busy){again=true;return busy}
+ busy=doSync().finally(()=>{busy=null;if(again){again=false;sync()}});return busy}
+async function doSync(){
+ const uid=sess.uid;setSync(L("Syncing...","Eşitleniyor..."));
+ try{
+  for(let t=0;t<5;t++){
+   const rows=await api("/rest/v1/user_data?select=doc,rev&user_id=eq."+uid);if(sess?.uid!==uid)return false;
+   const cur=rows[0];if(cur){db=merge(db,cur.doc);store()}
+   if(cur&&canon(cur.doc)===canon(db)||!cur&&!db.profile)break;
+   const h={Prefer:"return=representation"};
+   if(!cur){try{await api("/rest/v1/user_data",{method:"POST",body:{user_id:uid,doc:db,rev:1},headers:h});break}catch(e){if(e.status===409)continue;throw e}}
+   const u=await api(`/rest/v1/user_data?user_id=eq.${uid}&rev=eq.${cur.rev}`,{method:"PATCH",body:{doc:db,rev:cur.rev+1},headers:h});if(u.length)break;
+   if(t===4)throw Error("conflict");
+  }
+  setSync(L("Synced at ","Eşitlendi: ")+new Date().toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"}));return true;
+ }catch(e){if(sess)setSync(e instanceof TypeError?L("Offline. Saved on this device.","Çevrimdışı. Bu cihaza kaydedildi."):why(e));return false}
+}
+async function boot(){
+ if(!sess)return;
+ try{
+  const m=(await api("/rest/v1/members?select=id,name,role&id=eq."+sess.uid))[0];
+  if(!m){const id=sess.uid;drop();put("fam.data."+id,null);$("#aErr").textContent=L("This account no longer has access.","Bu hesabın artık erişimi yok.");return}
+  sess={...sess,name:m.name,role:m.role};put("fam.sess",sess);
+ }catch(e){if(!sess)return}
+ const ok=await sync();if(!sess)return;if(ok)loaded=true;if(!P&&!quiz&&!(tab==="settings"||tab==="family"&&people))render();
+}
+async function loadFamily(){try{[people,invites]=await Promise.all([api("/rest/v1/members?select=id,name,role,created_at&order=created_at"),api("/rest/v1/invites?select=code,label,expires_at&role=eq.member&used_at=is.null&expires_at=gt."+encodeURIComponent(new Date().toISOString())+"&order=created_at.desc")]);if(tab==="family")render()}catch(e){const b=$("#famErr");if(b)b.textContent=why(e)}}
+
+/* ---------- views ---------- */
+function render(){
+ document.documentElement.lang=lang;const ce=configError(),ready=!ce&&sess&&P0()&&!quiz;
+ const tabs=[["today",L("Today","Bugün")],["plan","Plan"],["progress",L("Progress","Gelişim")],...(sess?.role==="owner"?[["family",L("Family","Aile")]]:[]),["settings",L("Settings","Ayarlar")]];
+ $("#nav").hidden=!ready;$("#nav").innerHTML=tabs.map(([k,n])=>`<button data-a="tab" data-v="${k}" ${tab===k?'aria-current="page"':""}>${n}</button>`).join("");
+ $("#main").innerHTML=ce?langBtn()+`<h1>30 Minutes</h1><div class="card"><p class="bad">${ce}</p></div>`:!sess?vAuth():!P0()&&!loaded?`<h1>30 Minutes</h1><p id="sync" role="status">${esc(syncMsg)||L("Loading...","Yükleniyor...")}</p><button data-a="retry">${L("Try again","Tekrar dene")}</button> <button data-a="out">${L("Sign out","Çıkış yap")}</button>`:!ready?vQuiz():({today:vToday,plan:vPlan,progress:vProgress,family:vFamily,settings:vSettings})[tab]();
+}
+const langBtn=()=>`<button class="lang" data-a="lang">${L("Türkçe","English")}</button>`;
+const pw=(n,l,a)=>`<label>${l}<input name="${n}" type="password" autocomplete="${a}"></label>`;
+const email=()=>`<label>${L("Email","E-posta")}<input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>`;
+function vAuth(){
+ const up=mode==="up";
+ return `${langBtn()}<h1>30 Minutes</h1><p class="mut">${L("Personal home training for the family.","Aile için kişisel ev antrenmanı.")}</p>
+ <div class="card"><h3>${up?L("Create your account","Hesap oluştur"):L("Sign in","Giriş yap")}</h3><form id="${up?"fUp":"fIn"}" novalidate>
+ ${up?`<label>${L("Invitation code","Davet kodu")}<input name="code" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(invite)}"></label><label>${L("First name","Ad")}<input name="name" maxlength="40" autocomplete="given-name"></label>`:""}
+ ${email()}${pw("password",L("Password","Şifre")+(up?L(" (at least 8 characters)"," (en az 8 karakter)"):""),up?"new-password":"current-password")}
+ <p class="bad" id="aErr" role="alert"></p><button class="pri">${up?L("Create account","Hesap oluştur"):L("Sign in","Giriş yap")}</button></form></div>
+ <button data-a="mode" style="width:100%">${up?L("I already have an account","Zaten hesabım var"):L("I have an invitation code","Davet kodum var")}</button>
+ ${up?"":`<p class="mut">${L("Forgot your password? Ask the person who invited you.","Şifreni mi unuttun? Seni davet eden kişiye sor.")}</p>`}`;
+}
+const opt=(type,name,val,label,on)=>`<label class="opt"><input type="${type}" name="${name}" value="${val}" ${on?"checked":""}><span>${label}</span></label>`;
+const inp=(n,l,v)=>`<label>${l}<input name="${n}" inputmode="decimal" value="${esc(v)}"></label>`;
+const group=(l,h)=>`<fieldset><legend>${l}</legend>${h}</fieldset>`;
+function vQuiz(){
+ quiz??={i:0,a:{health:[],care:[],eq:["table","pack"],exp:0,days:4,mins:30,sex:"m",...(P0()||{})},edit:!!P0()};
+ const a=quiz.a,i=quiz.i,nb=noBody(a),low=!nb&&a.kg&&bmi(a.kg,a.cm)<18.5;
+ const body=[
+ ()=>`<h1>${L("Before we start","Başlamadan önce")}</h1><p>${L("The next questions cover your health and body. Your answers are used only to build your plan.","Sıradaki sorular sağlığın ve vücudunla ilgili. Yanıtların yalnızca planını oluşturmak için kullanılır.")}</p>
+ <p>${L("You can delete your account and data at any time.","Hesabını ve verilerini istediğin zaman silebilirsin.")}</p>
+ <p class="mut">${L("This plan is general guidance, not medical advice.","Bu plan genel bilgidir, tıbbi tavsiye değildir.")}</p>
+ ${opt("checkbox","ok","1",L("I am 18 or older and agree to my answers being stored","18 yaşından büyüğüm ve yanıtlarımın saklanmasını kabul ediyorum"),a.ok)}`,
+ ()=>`<h1>${L("Your health","Sağlığın")}</h1><p>${L("Tick everything that applies. If nothing does, continue.","Sana uyan her şeyi işaretle. Hiçbiri uymuyorsa devam et.")}</p>
+ ${Object.entries(HEALTH).map(([k,v])=>opt("checkbox","health",k,pick(v),a.health.includes(k))).join("")}
+ ${group(L("If you ticked anything above","Yukarıda bir şey işaretlediysen"),opt("checkbox","clear","1",L("My doctor or physiotherapist has cleared me for strength training and brisk walking","Doktorum veya fizyoterapistim kuvvet antrenmanı ve tempolu yürüyüşe onay verdi"),a.clear))}`,
+ ()=>`<h1>${L("About you","Hakkında")}</h1>${inp("age",L("Age","Yaş"),a.age)}${nb?"":`<div class="two">${inp("cm",L("Height (cm)","Boy (cm)"),a.cm)}${inp("kg",L("Weight (kg)","Kilo (kg)"),a.kg)}</div>
+ <label>${L("Sex (for the calorie formula)","Cinsiyet (kalori formülü için)")}<select name="sex"><option value="m">${L("Male","Erkek")}</option><option value="f" ${a.sex==="f"?"selected":""}>${L("Female","Kadın")}</option></select></label>`}`,
+ ()=>`<h1>${L("Your goal","Hedefin")}</h1>${Object.entries(GOAL).filter(([k])=>k!=="lose"||!nb&&!low).map(([k,v])=>opt("radio","goal",k,pick(v),a.goal===k)).join("")}
+ ${nb||low?`<p class="mut">${nb?L("Your plan will not show weight or calorie numbers.","Planında kilo veya kalori rakamı gösterilmeyecek."):L("Your weight is low for your height, so weight loss is not offered. It is worth talking to a doctor.","Kilon boyuna göre düşük, bu yüzden kilo verme seçeneği yok. Bir doktorla konuşman iyi olur.")}</p>`:inp("target",L("Goal weight (kg), only for losing fat","Hedef kilo (kg), yalnızca yağ yakmak için"),a.target)}`,
+ ()=>`<h1>${L("Your training","Antrenmanın")}</h1>${group(L("Experience","Deneyim"),LEVEL.map((v,n)=>opt("radio","exp",n,pick(v),a.exp===n)).join(""))}
+ <div class="two"><label>${L("Days per week","Haftada gün")}<select name="days">${[2,3,4,5].map(n=>`<option ${a.days===n?"selected":""}>${n}</option>`).join("")}</select></label><label>${L("Minutes per day","Günde dakika")}<select name="mins">${[15,20,30,40].map(n=>`<option ${a.mins===n?"selected":""}>${n}</option>`).join("")}</select></label></div>`,
+ ()=>`<h1>${L("Body and equipment","Vücut ve ekipman")}</h1>${group(L("Which areas need care?","Hangi bölgelere dikkat edilmeli?"),Object.entries(CARE).map(([k,v])=>opt("checkbox","care",k,pick(v),a.care.includes(k))).join(""))}
+ ${group(L("What do you have at home?","Evde neler var?"),Object.entries(EQ).map(([k,v])=>opt("checkbox","eq",k,pick(v),a.eq.includes(k))).join(""))}`];
+ return `${langBtn()}<p class="mut">${L("Step","Adım")} ${i+1} / ${body.length}</p><form id="fQuiz" novalidate>${body[i]()}<p class="bad" id="qErr" role="alert"></p>
+ <div class="ctl" style="grid-template-columns:1fr 2fr;margin-top:16px"><button type="button" data-a="qBack">${i?L("Back","Geri"):quiz.edit?L("Cancel","Vazgeç"):L("Sign out","Çıkış yap")}</button><button class="pri">${i<body.length-1?L("Continue","Devam"):L("Create my plan","Planımı oluştur")}</button></div></form>`;
+}
+function quizNext(f){
+ const d=new FormData(f),a=quiz.a,bad=m=>{$("#qErr").textContent=m};
+ if(quiz.i===0){a.ok=d.has("ok");if(!a.ok)return bad(L("Tick the box to continue.","Devam etmek için kutuyu işaretle."))}
+ if(quiz.i===1){a.health=d.getAll("health");a.clear=d.has("clear")&&a.health.length>0;if(noBody(a)){for(const k of["cm","kg","target"])delete a[k];if(a.goal==="lose")delete a.goal}}
+ if(quiz.i===2){
+  a.age=num(d.get("age"));if(!(a.age>=18&&a.age<=100))return bad(L("Enter an age from 18 to 100.","18 ile 100 arasında bir yaş gir."));
+  if(!noBody(a)){a.cm=num(d.get("cm"));a.kg=num(d.get("kg"));a.sex=d.get("sex");
+   if(!(a.cm>=120&&a.cm<=230))return bad(L("Enter your height in cm.","Boyunu cm olarak gir."));if(!(a.kg>=30&&a.kg<=300))return bad(L("Enter your weight in kg.","Kilonu kg olarak gir."));
+   if(bmi(a.kg,a.cm)<18.5&&a.goal==="lose")delete a.goal}
+ }
+ if(quiz.i===3){
+  a.goal=d.get("goal");if(!a.goal)return bad(L("Choose a goal.","Bir hedef seç."));delete a.target;
+  if(a.goal==="lose"){const t=num(d.get("target")),lo=Math.ceil(18.5*(a.cm/100)**2);if(!(t>=lo&&t<a.kg))return bad(L(`Enter a goal weight from ${lo} kg up to just under your current weight.`,`${lo} kg ile şu anki kilon arasında bir hedef gir.`));a.target=t}
+ }
+ if(quiz.i===4){a.exp=+(d.get("exp")??0);a.days=+d.get("days");a.mins=+d.get("mins")}
+ if(quiz.i===5){
+  a.care=d.getAll("care");a.eq=d.getAll("eq");
+  db.profile={...a,start:P0()?.start||iso(),u:later(P0())};quiz=null;tab="today";save();render();scrollTo(0,0);return;
+ }
+ quiz.i++;render();scrollTo(0,0);
+}
+const holdCard=()=>`<div class="card"><h3>${L("Your plan is on hold","Planın beklemede")}</h3><p>${L("Because of your health answers, talk to your doctor or physiotherapist before you train. Once they clear you, update your answers and your plan will open.","Sağlık yanıtların nedeniyle antrenmandan önce doktorunla veya fizyoterapistinle konuş. Onay verdiklerinde yanıtlarını güncelle, planın açılacak.")}</p>${P0().health.includes("heart")?`<p class="bad">${L("Chest pain, fainting or severe breathlessness now? Call emergency services (112).","Şu anda göğüs ağrısı, bayılma veya şiddetli nefes darlığı mı var? 112'yi ara.")}</p>`:""}<button class="pri" data-a="edit">${L("Update my answers","Yanıtlarımı güncelle")}</button></div>`;
+function vToday(){
+ const p=P0(),hi=`<h1>${L("Hello","Merhaba")}${sess.name?", "+esc(sess.name):""}</h1>`;if(onHold(p))return hi+holdCard();
+ const d=iso(),w=weekOf(d),O=order(),done=entries("workout").filter(e=>weekOf(e.date)===w).map(e=>e.s),n=O.filter(k=>done.includes(k)).length,next=O.find(k=>!done.includes(k)),t=targets();
+ return `${hi}<p class="mut">${L("Week","Hafta")} ${w} · ${pick(phase(w).n)} · ${L(`${n} of ${O.length} sessions done`,`${O.length} antrenmandan ${n} tamam`)}</p>
+ ${next?`<div class="card"><p class="mut">${L("Next session","Sıradaki antrenman")}</p><h1 style="font-size:24px">${pick(S[next].n)}</h1><p>${pick(S[next].d)} · ${L("about","yaklaşık")} ${mins(next,w)} ${L("min","dk")}</p><button class="pri" data-a="start" data-v="${next}" style="margin-top:10px">${L("Start","Başla")}</button></div>`:`<div class="card"><h3>${L("Week complete","Hafta tamamlandı")}</h3><p>${L("All sessions done. Rest and walk.","Tüm antrenmanlar bitti. Dinlen ve yürü.")}</p></div>`}
+ <h2>${L("This week","Bu hafta")}</h2>${O.map(k=>`<button class="sess ${done.includes(k)?"done":""}" data-a="start" data-v="${k}"><span class="tick" aria-hidden="true">${done.includes(k)?"✓":""}</span><span><b>${pick(S[k].n)}</b><span class="mut">${done.includes(k)?L("Done","Tamamlandı"):pick(S[k].d)}</span></span><span class="mut">${mins(k,w)} ${L("min","dk")}</span></button>`).join("")}
+ ${t?`<h2>${L("Daily targets","Günlük hedefler")}</h2><div class="card nums" style="grid-template-columns:1fr 1fr"><div><b>${t.kcal}</b><span class="mut">kcal</span></div><div><b>${t.prot} g</b><span class="mut">protein</span></div></div><p class="mut">${L("Estimates. Adjust after two weeks using your own trend.","Tahminidir. İki hafta sonra kendi gidişatına göre ayarla.")}</p>`:p.health.includes("meds")?`<p class="mut">${L("Ask your doctor or dietitian about food targets that fit your health condition.","Sağlık durumuna uygun beslenme hedefleri için doktoruna veya diyetisyenine danış.")}</p>`:""}`;
+}
+function vPlan(){
+ if(onHold(P0()))return `<h1>Plan</h1>`+holdCard();const w=weekOf(iso());
+ return `<h1>${L("Your plan","Planın")}</h1><p class="mut">${pick(GOAL[P0().goal])} · ${order().length} ${L("days","gün")} · ${P0().mins} ${L("min","dk")}</p>
+ <div class="card"><h3>${L("How it progresses","Nasıl ilerler")}</h3><p>${L("Week 1 is light. Rounds grow until week 9, as far as your session length allows. Finish each set feeling you had 2 or 3 good reps left. After a workout, mark moves that were too easy or too hard and the app changes them. For any area that needs care, move up only if it is not more painful or swollen the next morning.","1. hafta hafiftir. Tur sayısı, sürenin izin verdiği kadar 9. haftaya dek artar. Her seti 2-3 tekrar daha yapabilecekken bitir. Antrenmandan sonra çok kolay veya çok zor gelenleri işaretle, uygulama değiştirir. Dikkat isteyen bölgelerde, ertesi sabah ağrı veya şişlik artmadıysa zorlaştır.")}</p></div>
+ ${order().filter(k=>S[k].x).map(k=>`<div class="card"><h3>${pick(S[k].n)} · ${mins(k,w)} ${L("min","dk")}</h3>${slots(k).map(x=>{const e=move(x);return `<div class="ex"><b>${pick(e.n)}</b> <span class="mut">${L("level","seviye")} ${level(x)+1}/${avail(x).length}</span><p class="mut">${pick(e.c)}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(pick(e.n)+L(" exercise form"," hareketi nasıl yapılır"))}" target="_blank" rel="noopener noreferrer">${L("Find a video","Video bul")}</a></div>`}).join("")}</div>`).join("")}
+ <div class="card"><h3>${L("Eating","Beslenme")}</h3><ul><li>${L("Protein at every meal: eggs, yoghurt, chicken, fish, lentils","Her öğünde protein: yumurta, yoğurt, tavuk, balık, mercimek")}</li><li>${L("Plenty of vegetables, fruit and water","Bol sebze, meyve ve su")}</li></ul></div>
+ <div class="card"><h3>${L("When to stop","Ne zaman durmalı")}</h3><p>${L("Chest pain, fainting or unusual breathlessness: stop and call emergency services (112). If a joint swells, locks or gives way, stop leg or arm work and see a doctor.","Göğüs ağrısı, bayılma veya olağandışı nefes darlığında dur ve 112'yi ara. Bir eklem şişer, kilitlenir veya boşalırsa o bölgeyi çalıştırmayı bırak ve doktora görün.")}</p></div>`;
+}
+function chart(list){
+ if(list.length<2)return `<p class="mut">${L("Add two weigh-ins to see your trend.","Gidişatı görmek için iki ölçüm ekle.")}</p>`;
+ const goal=num(P0().target)||0,x0=day(list[0].date),x1=Math.max(day(list.at(-1).date),x0+1),v=list.map(e=>e.kg).concat(goal||[]),lo=Math.floor(Math.min(...v)-1),hi=Math.ceil(Math.max(...v)+1);
+ const X=d=>38+(day(d)-x0)/(x1-x0)*290,Y=k=>12+(hi-k)/(hi-lo)*150;
+ const avg=list.map(e=>{const r=list.filter(o=>day(o.date)<=day(e.date)&&day(o.date)>day(e.date)-7);return[e.date,r.reduce((a,o)=>a+o.kg,0)/r.length]});
+ return `<svg viewBox="0 0 340 195" width="100%" role="img" aria-label="${L("Weight trend","Kilo gidişatı")}: ${list[0].kg} - ${list.at(-1).kg} kg">${goal?`<line x1="38" x2="328" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="328" y="${Y(goal)-5}" text-anchor="end">${L("Goal","Hedef")} ${goal}</text>`:""}
+ <text x="30" y="${Y(hi)+4}" text-anchor="end">${hi}</text><text x="30" y="${Y(lo)+4}" text-anchor="end">${lo}</text>
+ <polyline fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${avg.map(a=>X(a[0])+","+Y(a[1])).join(" ")}"/>${list.map(e=>`<circle cx="${X(e.date)}" cy="${Y(e.kg)}" r="3" fill="var(--mut)"/>`).join("")}
+ <text x="38" y="188">${nice(list[0].date)}</text><text x="328" y="188" text-anchor="end">${nice(list.at(-1).date)}</text></svg><p class="mut">${L("Line: 7-day average. Dots: weigh-ins.","Çizgi: 7 günlük ortalama. Noktalar: ölçümler.")}</p>`;
+}
+function vProgress(){
+ const p=P0(),nb=noBody(p),body=nb?[]:entries("body"),kg=body.filter(e=>e.kg),wo=entries("workout"),now=kg.at(-1)?.kg||p.kg,diff=Math.round((now-p.kg)*10)/10,tot=wo.reduce((a,e)=>a+e.m,0);
+ const log=[...body,...wo].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.u-a.u).slice(0,40);
+ return `<h1>${L("Progress","Gelişim")}</h1><div class="card nums">${nb?"":`<div><b>${now}</b><span class="mut">${L("kg now","kg şimdi")}</span></div><div><b>${diff>0?"+":""}${diff}</b><span class="mut">${L("kg change","kg değişim")}</span></div>`}<div><b>${wo.length}</b><span class="mut">${L("workouts","antrenman")}</span></div>${nb?`<div><b>${tot}</b><span class="mut">${L("minutes","dakika")}</span></div>`:""}</div>
+ ${nb?"":`<div class="card">${chart(kg)}</div><div class="card"><h3>${L("Add measurement","Ölçüm ekle")}</h3><form id="fBody" novalidate><div class="two">${inp("kg",L("Weight (kg)","Kilo (kg)"),"")}${inp("waist",L("Waist (cm)","Bel (cm)"),"")}</div><label>${L("Date","Tarih")}<input name="date" type="date" value="${iso()}" max="${iso()}"></label><p class="bad" id="bErr" role="alert"></p><button class="pri">${L("Save","Kaydet")}</button></form></div>`}
+ <h2>${L("History","Geçmiş")}</h2>${log.length?log.map(e=>`<div class="row" style="border-top:1px solid var(--line);padding:6px 0"><span><b>${e.t==="body"?[e.kg&&esc(e.kg)+" kg",e.waist&&esc(e.waist)+" cm "+L("waist","bel")].filter(Boolean).join(", "):esc(S[e.s]&&pick(S[e.s].n))+" · "+esc(e.m)+" "+L("min","dk")}</b><br><span class="mut">${nice(e.date)}</span></span><button data-a="del" data-v="${esc(e.id)}">${L("Delete","Sil")}</button></div>`).join(""):`<p class="mut">${L("Nothing logged yet.","Henüz kayıt yok.")}</p>`}`;
+}
+function vFamily(){
+ if(!people)setTimeout(loadFamily);
+ return `<h1>${L("Family","Aile")}</h1><p class="mut">${L("Only you can invite people. You see names here, never their answers or progress.","Yalnızca sen davet edebilirsin. Burada isimleri görürsün, yanıtlarını veya gelişimlerini değil.")}</p>
+ <div class="card"><h3>${L("Invite someone","Birini davet et")}</h3><form id="fInv" novalidate><label>${L("Who is it for?","Kimin için?")}<input name="label" maxlength="40" autocomplete="off"></label><p class="mut">${L("Adults only. The code works once, for 14 days.","Yalnızca yetişkinler. Kod bir kez ve 14 gün geçerlidir.")}</p><button class="pri">${L("Create code","Kod oluştur")}</button></form>
+ ${freshCode?`<div class="note"><p class="code">${fmt(freshCode)}</p><button data-a="share" data-v="${freshCode}">${L("Share invitation","Daveti paylaş")}</button></div>`:""}</div><p class="bad" id="famErr" role="alert"></p>
+ ${invites?.length?`<h2>${L("Waiting","Bekleyenler")}</h2>${invites.map(v=>`<div class="card"><b>${esc(v.label)||L("No name","İsimsiz")}</b><p class="code" style="font-size:17px">${fmt(esc(v.code))}</p><p class="mut">${L("Valid until","Son gün")} ${nice(v.expires_at.slice(0,10))}</p><div class="two"><button data-a="share" data-v="${esc(v.code)}">${L("Share","Paylaş")}</button><button class="bad" data-a="revoke" data-v="${esc(v.code)}">${L("Cancel code","Kodu iptal et")}</button></div></div>`).join("")}`:""}
+ <h2>${L("Members","Üyeler")}</h2>${people?people.map(m=>`<div class="card row"><span><b>${esc(m.name)}</b><br><span class="mut">${m.role==="owner"?L("Owner","Yönetici"):L("Joined","Katıldı")+" "+nice(m.created_at.slice(0,10))}</span></span>${m.role==="owner"?"":`<button class="bad" data-a="kick" data-v="${esc(m.id)}">${L("Remove","Çıkar")}</button>`}</div>`).join(""):`<p class="mut">${L("Loading...","Yükleniyor...")}</p>`}`;
+}
+const vSettings=()=>`${langBtn()}<h1>${L("Settings","Ayarlar")}</h1><p class="mut">${esc(sess.email)}</p>
+<div class="card"><h3>${L("Plan","Plan")}</h3><p class="mut">${L("Change your goal, days, equipment or health answers.","Hedefini, günlerini, ekipmanını veya sağlık yanıtlarını değiştir.")}</p><button data-a="edit" style="width:100%">${L("Edit my answers","Yanıtlarımı düzenle")}</button><p><button data-a="restart" style="width:100%">${L("Restart from week 1","1. haftadan yeniden başla")}</button></p></div>
+<div class="card"><h3>${L("Sync","Eşitleme")}</h3><p class="mut" id="sync" role="status">${esc(syncMsg)}</p><button data-a="sync" style="width:100%">${L("Sync now","Şimdi eşitle")}</button></div>
+<div class="card"><h3>${L("My data","Verilerim")}</h3><div class="two" style="margin-top:10px"><button data-a="export">${L("Export","Dışa aktar")}</button><button data-a="import">${L("Import","İçe aktar")}</button></div></div>
+<div class="card"><details><summary>${L("Change password","Şifre değiştir")}</summary><form id="fPw" novalidate><input type="hidden" autocomplete="username" value="${esc(sess.email)}">${pw("password",L("New password (at least 8 characters)","Yeni şifre (en az 8 karakter)"),"new-password")}<p id="pErr" role="alert"></p><button class="pri">${L("Save password","Şifreyi kaydet")}</button></form></details></div>
+<div class="card"><button data-a="out" style="width:100%">${L("Sign out","Çıkış yap")}</button>${sess.role==="owner"?"":`<p><button data-a="deleteMe" class="bad" style="width:100%">${L("Delete my account and data","Hesabımı ve verilerimi sil")}</button></p>`}</div><input type="file" id="file" accept=".json,application/json" hidden>`;
+
+/* ---------- player ---------- */
+let P=null,ac=null,lock=null;
+const beep=(f,l=.12)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+l);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+l)};
+const wake=async()=>{try{lock=await navigator.wakeLock?.request("screen")}catch{}};
+function start(k){
+ if(onHold(P0()))return;P={s:k,list:steps(k,weekOf(iso())),i:0,left:0,end:0,run:true,worked:0,rate:{}};
+ try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+ wake();document.body.style.overflow="hidden";$("#play").hidden=false;go(0);P.iv=setInterval(tick,200);
+}
+const info=s=>s.x?move(s.x):s,txt=a=>a?pick(a):"";
+function go(i,from=Date.now()){if(i>=P.list.length)return finish();P.i=Math.max(0,i);P.last=null;P.left=P.list[P.i].s*1000;P.end=from+P.left;drawStep()}
+function drawStep(){
+ const s=P.list[P.i],a=info(s),n=P.list[P.i+1],up=n&&info(n);
+ $("#play").className=s.k;
+ $("#play").innerHTML=`<div class="row"><span class="mut">${pick(S[P.s].n)}${s.g?" · "+pick(s.g):""}</span><button data-a="quit">${L("End","Bitir")}</button></div><div class="bar" style="margin-top:12px"><i style="width:${P.i/P.list.length*100}%"></i></div>
+ <div class="mid"><h1>${txt(a.n)}</h1><div id="clock" role="timer"></div><p>${txt(a.c)}</p>${up?`<p class="mut">${L("Next","Sırada")}: <b>${txt(up.n)}</b>${s.k==="rest"&&n.x?"<br>"+txt(up.c):""}</p>`:""}</div>
+ <div class="ctl"><button data-a="prev">${L("Back","Geri")}</button><button class="pri" data-a="pause">${pLabel()}</button><button data-a="skip">${L("Skip","Geç")}</button></div>`;clock();
+}
+const pLabel=()=>P.run?L("Pause","Duraklat"):L("Resume","Devam");
+function clock(){const t=Math.max(0,Math.ceil(P.left/1000)),e=$("#clock");if(e)e.textContent=t>=60?Math.floor(t/60)+":"+String(t%60).padStart(2,"0"):t;return t}
+function tick(){
+ if(!P||!P.run)return;const now=Date.now();
+ while(P&&!P.done&&now>=P.end){const e=P.end;P.worked+=Math.max(0,P.left);beep(P.list[P.i+1]?.k==="work"?990:520,.35);go(P.i+1,e)}
+ if(!P||P.done)return;const l=P.end-now;P.worked+=P.left-l;P.left=l;const t=clock();if(t<=3&&t>0&&t!==P.last){P.last=t;beep(700)}
+}
+function pause(on){if(!P||P.done||P.run===on)return;if(!on)tick();if(!P||P.done)return;P.run=on;if(on){P.end=Date.now()+P.left;ac?.resume();wake()}const b=$('[data-a="pause"]');if(b)b.textContent=pLabel()}
+function finish(){
+ P.done=true;P.run=false;clearInterval(P.iv);P.m=Math.max(1,Math.round(P.worked/60000));const x=S[P.s].x?slots(P.s):[];$("#play").className="work";
+ $("#play").innerHTML=`<div style="max-width:520px;margin:auto;width:100%;text-align:left"><h1>${pick(S[P.s].n)}: ${L("done","tamam")}</h1><p class="mut">${P.m} ${L("min","dk")}</p>${x.length?`<h2>${L("How was each move?","Hareketler nasıldı?")}</h2>${x.map(k=>`<div class="card"><b>${txt(move(k).n)}</b><div class="seg" role="group" aria-label="${txt(move(k).n)}">${[[-1,L("Too hard","Çok zor")],[0,L("Right","Uygun")],[1,L("Too easy","Çok kolay")]].map(([v,n])=>`<button data-a="rate" data-k="${k}" data-v="${v}" aria-pressed="${v===0}">${n}</button>`).join("")}</div></div>`).join("")}`:""}
+ <button class="pri" data-a="saveW">${L("Save workout","Antrenmanı kaydet")}</button><p><button data-a="dropW" style="width:100%">${L("Discard","Kaydetme")}</button></p></div>`;$("#play").scrollTop=0;
+}
+function closeP(){clearInterval(P?.iv);P=null;lock?.release?.().catch(()=>{});lock=null;$("#play").hidden=true;$("#play").innerHTML="";document.body.style.overflow="";render()}
+
+/* ---------- actions ---------- */
+const famDo=async f=>{try{await f();await loadFamily()}catch(e){$("#famErr").textContent=why(e)}};
+const act={
+ tab:v=>{tab=v;freshCode=null;if(v==="family")people=null;render();scrollTo(0,0)},start,
+ lang:()=>{if(quiz&&$("#fQuiz"))keepDraft();lang=lang==="tr"?"en":"tr";put("fam.lang",lang);render()},
+ mode:()=>{mode=mode==="up"?"in":"up";render()},retry:boot,sync,
+ edit:()=>{quiz=null;const old=P0();quiz={i:1,edit:true,a:JSON.parse(JSON.stringify(old))};render();scrollTo(0,0)},
+ qBack:()=>{if(quiz.i>(quiz.edit?1:0)){quiz.i--;render();scrollTo(0,0)}else if(quiz.edit){quiz=null;render()}else act.out()},
+ restart:()=>{if(confirm(L("Restart the plan at week 1? Your history stays.","Plan 1. haftadan başlasın mı? Geçmişin kalır."))){db.profile={...P0(),start:iso(),u:later(P0())};tab="today";save();render()}},
+ out:async()=>{clearTimeout(timer);if(!await sync()&&P0()&&!confirm(L("Not everything is synced. Sign out anyway and lose unsynced changes?","Her şey eşitlenmedi. Yine de çıkılsın mı? Eşitlenmeyenler kaybolur.")))return;if(!sess)return;const id=sess.uid;try{await api("/auth/v1/logout?scope=local",{method:"POST"})}catch{}put("fam.data."+id,null);drop()},
+ deleteMe:async()=>{if(!confirm(L("Delete your account and all your data? This cannot be undone.","Hesabın ve tüm verilerin silinsin mi? Bu geri alınamaz.")))return;clearTimeout(timer);try{const id=sess.uid;await busy;await api("/rest/v1/rpc/delete_me",{method:"POST",body:{}});put("fam.data."+id,null);drop()}catch(e){alert(why(e))}},
+ share:async v=>{const url=location.origin+location.pathname+"#invite="+v,text=L("Join our family training app. Your code: ","Aile antrenman uygulamamıza katıl. Kodun: ")+fmt(v);try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+"\n"+url);alert(L("Copied. Paste it in a message.","Kopyalandı. Bir mesaja yapıştır."))}}catch(e){if(e.name!=="AbortError")prompt(L("Copy this link:","Bu bağlantıyı kopyala:"),url)}},
+ revoke:v=>{if(confirm(L("Cancel this code?","Bu kod iptal edilsin mi?")))famDo(()=>{if(freshCode===v)freshCode=null;return api("/rest/v1/invites?code=eq."+encodeURIComponent(v),{method:"DELETE"})})},
+ kick:v=>{const m=people.find(x=>x.id===v);if(confirm(L(`Remove ${m.name} and delete all their data? This cannot be undone.`,`${m.name} çıkarılsın ve tüm verileri silinsin mi? Bu geri alınamaz.`)))famDo(()=>api("/rest/v1/rpc/remove_member",{method:"POST",body:{p_id:v}}))},
+ pause:()=>pause(!P.run),skip:()=>{tick();if(P&&!P.done)go(P.i+1);if(P&&!P.done&&!P.run)P.end=Date.now()+P.left},prev:()=>go(P.i-1),
+ quit:()=>{pause(false);if(!P||P.done)return;if(P.worked<60000){if(confirm(L("End this workout? Nothing will be saved.","Antrenman bitsin mi? Hiçbir şey kaydedilmeyecek.")))closeP();return}if(confirm(L("End now and review what you did?","Şimdi bitirip değerlendirmek ister misin?")))finish()},
+ rate:(v,b)=>{P.rate[b.dataset.k]=+v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))},
+ saveW:()=>{for(const[k,v]of Object.entries(P.rate))if(v)setLvl(k,v);add({t:"workout",s:P.s,date:iso(),m:P.m});tab="today";closeP()},
+ dropW:()=>{if(confirm(L("Discard this workout?","Antrenman kaydedilmesin mi?")))closeP()},
+ del:v=>{if(confirm(L("Delete this entry?","Bu kayıt silinsin mi?"))){db.entries[v]={del:1,u:later(db.entries[v])};save();render()}},
+ export:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:"application/json"}));a.download="training-"+iso()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+ import:()=>$("#file").click()
+};
+function keepDraft(){const d=new FormData($("#fQuiz")),a=quiz.a;for(const k of["age","cm","kg","target","sex","goal"])if(d.has(k))a[k]=["sex","goal"].includes(k)?d.get(k):d.get(k)&&num(d.get(k))||undefined;for(const k of["exp","days","mins"])if(d.has(k))a[k]=+d.get(k);if(quiz.i===0)a.ok=d.has("ok");if(quiz.i===1){a.health=d.getAll("health");a.clear=d.has("clear")}if(quiz.i===5){a.care=d.getAll("care");a.eq=d.getAll("eq")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)act[b.dataset.a](b.dataset.v,b)});
+document.addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),b=f.querySelector(".pri");
+ if(f.id==="fQuiz")return quizNext(f);
+ if(f.id==="fBody"){
+  const kg=d.kg?num(d.kg):0,waist=d.waist?num(d.waist):0;
+  if(!kg&&!waist||kg&&!(kg>=30&&kg<=300)||waist&&!(waist>=40&&waist<=250)||!d.date){$("#bErr").textContent=L("Enter a valid weight or waist, and a date.","Geçerli bir kilo veya bel ölçüsü ve tarih gir.");return}
+  add({t:"body",date:d.date,...(kg?{kg}:{}),...(waist?{waist}:{})});return render();
+ }
+ b.disabled=true;
+ try{
+  if(f.id==="fInv"){freshCode=await api("/rest/v1/rpc/create_invite",{method:"POST",body:{p_label:d.label}});await loadFamily();return}
+  if(f.id==="fPw"){const o=$("#pErr");if(d.password.length<8){o.textContent=L("Use at least 8 characters.","En az 8 karakter kullan.");return}await api("/auth/v1/user",{method:"PUT",body:{password:d.password}});f.reset();o.textContent=L("Password changed.","Şifre değiştirildi.");return}
+  const mail=d.email.trim(),er=$("#aErr");er.textContent="";
+  if(!/^\S+@\S+\.\S+$/.test(mail)){er.textContent=L("Enter a valid email address.","Geçerli bir e-posta gir.");return}
+  let j;
+  if(f.id==="fUp"){
+   if(!d.code.trim()||!d.name.trim()){er.textContent=L("Fill in the code and your name.","Kodu ve adını gir.");return}
+   if(d.password.length<8){er.textContent=L("Use at least 8 characters for the password.","Şifre en az 8 karakter olmalı.");return}
+   j=await raw("/auth/v1/signup",{method:"POST",body:{email:mail,password:d.password,data:{invite_code:d.code.trim(),name:d.name.trim()}}});
+   if(!j.access_token){er.textContent=L("Account created, but the owner must turn off Confirm email in Supabase before you can sign in.","Hesap oluşturuldu ama giriş için yöneticinin Supabase'de Confirm email ayarını kapatması gerekiyor.");return}
+  }else j=await raw("/auth/v1/token?grant_type=password",{method:"POST",body:{email:mail,password:d.password}});
+  sess=null;setSess(j);invite="";db=get("fam.data."+sess.uid,null)||blank();loaded=!!db.profile;tab="today";render();await boot();
+ }catch(x){const o=$("#pErr")&&f.id==="fPw"?$("#pErr"):$("#aErr")||$("#famErr");if(o)o.textContent=why(x)}
+ finally{b.disabled=false}
+});
+document.addEventListener("change",async e=>{if(e.target.id!=="file"||!e.target.files[0])return;try{
+ const j=JSON.parse(await e.target.files[0].text()),ok={};if(!j.entries)throw 0;
+ for(const[k,x]of Object.entries(obj(j.entries)))if(/^\w{1,40}$/.test(k)&&(x.del||/^\d{4}-\d\d-\d\d$/.test(x.date)&&(x.t==="body"||x.t==="workout"&&S[x.s])))ok[k]=x.del?{del:1,u:+x.u||0}:{t:x.t,date:x.date,u:+x.u||0,...(x.t==="body"?{...(+x.kg?{kg:+x.kg}:{}),...(+x.waist?{waist:+x.waist}:{})}:{s:x.s,m:+x.m||0})};
+ db=merge(db,{entries:ok});save();alert(L("History imported.","Geçmiş içe aktarıldı."));render()}catch{alert(L("That is not a valid export file.","Geçerli bir dışa aktarma dosyası değil."))}});
+document.addEventListener("visibilitychange",()=>{if(!P||P.done){if(!document.hidden)sync();return}if(document.hidden){if(P.s!=="W")pause(false)}else{wake();ac?.resume();tick()}});
+addEventListener("online",sync);
+render();if(!configError())boot();
+</script>
+</body>
+</html>
